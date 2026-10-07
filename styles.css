@@ -564,7 +564,139 @@ html.modal-open { overflow: hidden; }
 .service-preview img.is-active { opacity: 1; transform: none; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) { .service-preview { display: block; } }
 
-/* [phase-3-css-insert] */
+/* === 6. Manifesto (full-bleed band, no boxes) ===================== */
+.manifesto { position: relative; overflow: hidden; background: var(--surface); }
+.manifesto::before { /* decorative watermark */
+  content: "LOUD"; position: absolute; right: -1vw; bottom: -.2em; pointer-events: none; user-select: none;
+  font: 400 clamp(9rem, 36vw, 34rem)/1 var(--font-display); letter-spacing: .02em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07);
+}
+.manifesto .container { position: relative; }
+
+.timeline { position: relative; display: grid; gap: 2.75rem; padding-left: 2.25rem; }
+.timeline::before { /* the line */
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px;
+  background: #3A3A3A; transform-origin: top;
+}
+.timeline__step { position: relative; }
+.timeline__node {
+  position: absolute; left: -2.25rem; top: .25rem; width: 15px; height: 15px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(227, 38, 47, .18);
+}
+.timeline__kicker { margin-bottom: .6rem; font: 500 .75rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.timeline__title { margin-bottom: 1rem; font: 400 clamp(2rem, 4vw, 3rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: var(--text-h); }
+.timeline__quote { margin-bottom: .75rem; font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--accent); }
+.timeline__step p:not([class]) { max-width: 40ch; }
+
+.js:not(.no-reveal) .timeline::before { transform: scaleY(0); transition: transform 1.8s var(--ease) .3s; }
+.js:not(.no-reveal) .timeline.is-visible::before { transform: none; }
+
+@media (min-width: 900px) {
+  .timeline { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; padding-left: 0; }
+  .timeline::before { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 1px; transform-origin: left; }
+  .timeline__step { padding-top: 3.25rem; }
+  .timeline__node { left: 0; top: 0; }
+  .js:not(.no-reveal) .timeline::before { transform: scaleX(0); }
+  .js:not(.no-reveal) .timeline.is-visible::before { transform: none; }
+}
+
+/* === 7. Testimonials =============================================== */
+.quotes { display: grid; gap: 1rem; align-items: start; }
+.quote figure {
+  position: relative; display: flex; flex-direction: column; gap: 1.5rem; height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 10px; background: var(--surface);
+}
+.quote figure::before { /* big decorative quote mark */
+  content: "“"; position: absolute; top: .85rem; right: 1.4rem;
+  font: 400 6.5rem/1 var(--font-display); color: var(--accent);
+}
+.quote__ph {
+  align-self: flex-start; padding: .4rem .7rem; border: 1px dashed #4A4A4A; border-radius: 999px;
+  font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.quote blockquote p { font-size: clamp(1.0625rem, 1.9vw, 1.25rem); line-height: 1.55; color: var(--text-h); }
+.quote figcaption { display: grid; gap: .2rem; margin-top: auto; }
+.quote__name { font-weight: 600; color: var(--text-h); }
+.quote__role { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 900px) {
+  .quotes { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .quote:nth-child(2) { margin-top: 3rem; }
+}
+
+/* === 8. Partners =================================================== */
+.partners { padding-block: 0; }
+.partners__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border-block: 1px solid var(--border); }
+.partners__row li { display: grid; place-items: center; min-height: 128px; padding: 1rem; background: var(--bg); }
+.plogo {
+  display: inline-block; text-align: center; color: var(--c, #fff);
+  filter: grayscale(1); opacity: .8;
+  transition: filter .5s, opacity .5s, transform .6s var(--ease);
+}
+.partners__row li:hover .plogo { filter: none; opacity: 1; transform: scale(1.05); }
+.partners__row img { max-height: 48px; width: auto; filter: grayscale(1); opacity: .8; transition: filter .5s, opacity .5s; }
+.partners__row li:hover img { filter: none; opacity: 1; }
+/* Touch devices have no hover: colour shows while pressed. */
+.partners__row li:active .plogo { filter: none; opacity: 1; }
+.partners__row li:active img { filter: none; opacity: 1; }
+.plogo--garage { --c: #F2A33A; font: 400 clamp(1.5rem, 2.6vw, 1.9rem)/1.05 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.plogo--salon { --c: #E9DCC9; font: 300 italic clamp(1.5rem, 2.8vw, 2rem)/1 var(--font-body); letter-spacing: .01em; }
+.plogo--salon small { display: block; margin-top: .45rem; font: 500 .6rem/1 var(--font-mono); font-style: normal; letter-spacing: .45em; text-transform: uppercase; }
+.plogo--groove { --c: #9B8CFF; font: 700 clamp(1.3rem, 2.4vw, 1.75rem)/1 var(--font-mono); letter-spacing: -.02em; }
+.plogo--cola { --c: #FF4D52; font: italic 400 clamp(1.75rem, 3vw, 2.3rem)/1 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .partners__row { grid-template-columns: repeat(4, 1fr); }
+  .partners__row li { min-height: 160px; padding: 1.5rem; }
+}
+
+/* === 9. Team ======================================================= */
+.team { --gx: clamp(.75rem, 2vw, 1.5rem); }
+.team__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.75rem, 3vw, 2.5rem) var(--gx); }
+.member { flex: 0 0 calc((100% - var(--gx)) / 2); min-width: 0; }
+.member--lead { flex-basis: 100%; }
+.member__photo { position: relative; margin: 0 0 1rem; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #141414; }
+.member--lead .member__photo { aspect-ratio: 4 / 3.4; }
+
+/* Initials tile: always rendered underneath; shows if the photo is missing or fails to load. */
+.member__initials {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 400 clamp(3.5rem, 14vw, 6.5rem)/1 var(--font-display); letter-spacing: .04em; color: var(--text-h);
+  background: linear-gradient(160deg, #1D1D1D, #0F0F0F);
+}
+.member__initials::after { content: ""; position: absolute; left: 0; bottom: 0; width: 38%; height: 4px; background: var(--accent); }
+
+.member__photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: filter .7s var(--ease), transform 1.4s var(--ease);
+}
+.member__photo::after { /* red accent line that draws in on hover */
+  content: ""; position: absolute; left: 0; bottom: 0; z-index: 2; width: 100%; height: 4px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease);
+}
+@media (hover: hover) {
+  .member:hover .member__photo img { filter: grayscale(0) contrast(1); transform: scale(1.04); }
+  .member:hover .member__photo::after { transform: scaleX(1); }
+}
+.member__name { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: var(--text-h); }
+.member__role { margin-top: .45rem; font: 500 .75rem/1.45 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .member, .member--lead { flex-basis: calc((100% - 2 * var(--gx)) / 3); }
+  .member--lead .member__photo { aspect-ratio: 4 / 5; }
+}
+
+.crew {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--border);
+}
+.crew__avatars { display: flex; }
+.crew__avatars li { width: 44px; height: 44px; margin-left: -10px; overflow: hidden; border: 2px solid var(--bg); border-radius: 50%; background: var(--surface); }
+.crew__avatars li:first-child { margin-left: 0; }
+.crew__avatars img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.crew__text { color: var(--text); }
+.crew__text strong { color: var(--text-h); font-weight: 600; }
+
+/* [phase-4-css-insert] */
 
 /* === Reduced motion: switch every animation & transition off ======= */
 @media (prefers-reduced-motion: reduce) {
