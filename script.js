@@ -119,5 +119,177 @@
     root.addEventListener('mouseenter', () => { if (running) dot.classList.add('is-on'); });
   }
 
-  /* [phase-2-js-insert] */
+  /* --- Contact pre-select (used by service "Brief us" links + modal CTA) -- */
+  const preselectService = (value) => {
+    const select = $('#service');
+    if (!select || !value) return;
+    select.value = value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  $$('[data-brief-link]').forEach((a) => {
+    a.addEventListener('click', () => preselectService(a.dataset.briefLink));
+  });
+
+  /* --- Work: category filter with fade transition -------------------- */
+  const grid = $('[data-work-grid]');
+  const cards = grid ? $$('.work-card', grid) : [];
+  if (grid) {
+    const buttons = $$('.filter');
+    const status = $('[data-filter-status]');
+    const names = { all: 'all projects', design: 'Design', vfx: 'VFX & Video', photo: 'Photography', pr: 'PR & Event' };
+    let timer = 0;
+
+    const applyFilter = (key) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.filter === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const show = cards.filter((c) => key === 'all' || c.dataset.category === key);
+
+      // 1) fade out everything currently visible, 2) re-layout, 3) fade the matches back in
+      cards.forEach((c) => { if (!c.hidden) c.classList.add('is-out'); });
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        cards.forEach((c) => { c.hidden = !show.includes(c); });
+        grid.classList.toggle('is-filtered', key !== 'all');
+        grid.dataset.count = String(show.length);
+        void grid.offsetWidth; // flush layout so the fade-in actually transitions
+        requestAnimationFrame(() => show.forEach((c) => c.classList.remove('is-out')));
+      }, reduceMotion.matches ? 0 : 300);
+
+      status.textContent = `Showing ${show.length} ${show.length === 1 ? 'project' : 'projects'}: ${names[key]}.`;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+  }
+
+  /* --- Work: project modal (native <dialog>) ------------------------- */
+  const modal = $('#project-modal');
+  if (modal && typeof modal.showModal === 'function') {
+    const el = (name) => $(`[data-modal-${name}]`, modal);
+    const mImg = el('img'), mTag = el('tag'), mYear = el('year'), mTitle = el('title');
+    const mDesc = el('desc'), mMetric = el('metric'), mVideo = el('video'), mCta = el('cta');
+    const slotDefault = mVideo.innerHTML;
+    const categoryToService = { design: 'Graphic Design', vfx: 'VFX & Video', photo: 'Photography', pr: 'PR & Event Media' };
+    let activeService = '';
+
+    const openProject = (card) => {
+      const thumb = $('img', card);
+      mImg.src = card.dataset.large || thumb.currentSrc || thumb.src;
+      mImg.alt = thumb.alt;
+      mTag.textContent = $('.tag', card).textContent;
+      const year = $('.year', card);
+      mYear.textContent = year ? year.textContent : '';
+      mTitle.textContent = $('.work-card__open', card).textContent;
+      mDesc.textContent = $('.work-card__desc', card).textContent;
+      mMetric.textContent = $('.work-card__metric', card).textContent;
+      activeService = categoryToService[card.dataset.category] || '';
+
+      const src = (card.dataset.video || '').trim();
+      mVideo.innerHTML = slotDefault;
+      if (/^https:\/\//i.test(src)) {
+        const frame = document.createElement('iframe');
+        frame.src = src;
+        frame.title = `${mTitle.textContent} — video`;
+        frame.loading = 'lazy';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        mVideo.replaceChildren(frame);
+      }
+      modal.querySelector('.modal__panel').scrollTop = 0;
+      root.classList.add('modal-open');
+      modal.showModal();
+    };
+    const closeProject = () => { root.classList.remove('modal-open'); if (modal.open) modal.close(); };
+
+    $$('.work-card__open').forEach((btn) => {
+      btn.addEventListener('click', () => openProject(btn.closest('.work-card')));
+    });
+    $$('[data-modal-close]', modal).forEach((b) => b.addEventListener('click', closeProject));
+    mCta.addEventListener('click', () => { preselectService(activeService); closeProject(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeProject(); }); // click on backdrop
+    modal.addEventListener('close', () => { root.classList.remove('modal-open'); mVideo.innerHTML = slotDefault; });
+  }
+
+  /* --- Services: accordion on small screens, static rows on desktop --- */
+  const services = $$('.service');
+  if (services.length) {
+    const desktop = window.matchMedia('(min-width: 900px)');
+    let openedFirst = false;
+
+    const setOpen = (item, open) => {
+      item.classList.toggle('is-open', open);
+      $('.service__toggle', item).setAttribute('aria-expanded', String(open));
+    };
+    const sync = () => {
+      services.forEach((item) => {
+        const btn = $('.service__toggle', item);
+        if (desktop.matches) {
+          // Rows are always open on desktop, so the heading button is inert.
+          item.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.tabIndex = -1;
+        } else {
+          btn.removeAttribute('aria-disabled');
+          btn.tabIndex = 0;
+          btn.setAttribute('aria-expanded', String(item.classList.contains('is-open')));
+        }
+      });
+      if (!desktop.matches && !openedFirst) { setOpen(services[0], true); openedFirst = true; }
+    };
+    services.forEach((item) => {
+      $('.service__toggle', item).addEventListener('click', () => {
+        if (desktop.matches) return;
+        const willOpen = !item.classList.contains('is-open');
+        services.forEach((other) => setOpen(other, other === item && willOpen));
+      });
+    });
+    desktop.addEventListener('change', sync);
+    sync();
+
+    /* Hover preview that follows the cursor (desktop + mouse only) */
+    const preview = $('[data-service-preview]');
+    const canPreview = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+    if (preview && canPreview && !reduceMotion.matches) {
+      const imgs = $$('img', preview);
+      const W = 300, H = 375, OFFSET = 36, MARGIN = 12;
+      let tx = 0, ty = 0, x = 0, y = 0, frame = 0, active = -1;
+
+      const place = () => {
+        let nx = tx + OFFSET;
+        if (nx + W > window.innerWidth - MARGIN) nx = tx - W - OFFSET;
+        const ny = Math.min(Math.max(ty - H / 2, MARGIN), window.innerHeight - H - MARGIN);
+        return [nx, ny];
+      };
+      const tick = () => {
+        const [nx, ny] = place();
+        x += (nx - x) * 0.16;
+        y += (ny - y) * 0.16;
+        preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        frame = requestAnimationFrame(tick);
+      };
+      services.forEach((item, i) => {
+        item.addEventListener('pointerenter', (e) => {
+          tx = e.clientX; ty = e.clientY;
+          const img = imgs[i];
+          if (img && !img.getAttribute('src')) img.src = item.dataset.preview; // lazy: load on first hover
+          imgs.forEach((im, n) => im.classList.toggle('is-active', n === i));
+          if (active === -1) { [x, y] = place(); preview.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+          active = i;
+          preview.classList.add('is-on');
+          if (!frame) frame = requestAnimationFrame(tick);
+        });
+        item.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+        item.addEventListener('pointerleave', () => {
+          active = -1;
+          preview.classList.remove('is-on');
+          cancelAnimationFrame(frame); frame = 0;
+        });
+      });
+    }
+  }
+
+  /* [phase-3-js-insert] */
 })();

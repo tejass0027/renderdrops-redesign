@@ -162,11 +162,302 @@
       </div>
     </div>
 
-    <!-- [phase-2-insert] -->
+    <!-- ============================== 4. SELECTED WORK ============================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section__head section__head--split reveal">
+          <div>
+            <p class="label"><b>01</b> / Selected Work</p>
+            <h2 class="display section-title" id="work-title">Work that refuses to blend in</h2>
+          </div>
+          <p class="section__intro">Festival aftermovies, brand systems and sponsor campaigns — shipped on student budgets, judged on results.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="design" aria-pressed="false">Design</button>
+          <button type="button" class="filter" data-filter="vfx" aria-pressed="false">VFX &amp; Video</button>
+          <button type="button" class="filter" data-filter="photo" aria-pressed="false">Photography</button>
+          <button type="button" class="filter" data-filter="pr" aria-pressed="false">PR &amp; Event</button>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+        <!--
+          ADD REAL WORK: the first three cards are the real projects. The last three ("Your next project")
+          are PLACEHOLDERS — replace each one's image (src, srcset, data-large), title, description, metric
+          and optional data-video (a YouTube/Vimeo *embed* URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID).
+          data-category must be one of: design | vfx | photo | pr
+        -->
+        <ul class="work-grid" data-work-grid>
+
+          <li class="work-card work-card--feature" data-category="vfx" data-video=""
+              data-large="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&amp;w=960&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&amp;w=640&amp;q=70&amp;fm=webp 640w, https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&amp;w=960&amp;q=70&amp;fm=webp 960w, https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&amp;w=1400&amp;q=70&amp;fm=webp 1400w"
+                     sizes="(min-width: 900px) 58vw, 100vw" width="1400" height="1000"
+                     alt="Festival crowd with hands raised under stage lights" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">VFX / Video</span><span class="year">2026</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">AuraFesta 2.0 Aftermovie</button></h3>
+                <p class="work-card__metric">10,000+ attendees · 48h turnaround</p>
+                <div class="work-card__more"><p class="work-card__desc">High-octane festival recap delivered in 48 hours.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+          <li class="work-card" data-category="design" data-video=""
+              data-large="https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal" style="--d:1">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop&amp;w=800&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop&amp;w=480&amp;q=70&amp;fm=webp 480w, https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop&amp;w=800&amp;q=70&amp;fm=webp 800w, https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop&amp;w=1100&amp;q=70&amp;fm=webp 1100w"
+                     sizes="(min-width: 900px) 40vw, 100vw" width="1100" height="800"
+                     alt="Designer's desk with colour swatches and brand identity sketches" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">Design</span><span class="year">2026</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">Flashmob Identity</button></h3>
+                <p class="work-card__metric">15K+ impressions</p>
+                <div class="work-card__more"><p class="work-card__desc">Complete visual system and graphics for the flagship flashmob.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+          <li class="work-card" data-category="pr" data-video=""
+              data-large="https://images.unsplash.com/photo-1540575467063-178a50c2df87?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal" style="--d:2">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?fit=crop&amp;w=800&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1540575467063-178a50c2df87?fit=crop&amp;w=480&amp;q=70&amp;fm=webp 480w, https://images.unsplash.com/photo-1540575467063-178a50c2df87?fit=crop&amp;w=800&amp;q=70&amp;fm=webp 800w, https://images.unsplash.com/photo-1540575467063-178a50c2df87?fit=crop&amp;w=1100&amp;q=70&amp;fm=webp 1100w"
+                     sizes="(min-width: 900px) 40vw, 100vw" width="1100" height="800"
+                     alt="Seated audience in a dark auditorium at a sponsor-backed event" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">PR / Event</span><span class="year">2026</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">Sponsor Pulse</button></h3>
+                <p class="work-card__metric">4 brand deals · ₹1.5L+ value</p>
+                <div class="work-card__more"><p class="work-card__desc">Partnership deck and media activation that closed four sponsors.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+          <!-- PLACEHOLDER 1 of 3 — photoshoot theme. Replace with a real photography project. -->
+          <li class="work-card work-card--placeholder" data-category="photo" data-video=""
+              data-large="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal" style="--d:1">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?fit=crop&amp;w=640&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?fit=crop&amp;w=480&amp;q=70&amp;fm=webp 480w, https://images.unsplash.com/photo-1554048612-b6a482bc67e5?fit=crop&amp;w=800&amp;q=70&amp;fm=webp 800w"
+                     sizes="(min-width: 900px) 33vw, 100vw" width="800" height="800"
+                     alt="Placeholder photo: photographer working on a photoshoot" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">Photography</span><span class="tag tag--ph">Placeholder</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">Your next project</button></h3>
+                <p class="work-card__metric">Add a headline result here</p>
+                <div class="work-card__more"><p class="work-card__desc">Placeholder: swap in a real photography shoot, with a one-line summary of the brief.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+          <!-- PLACEHOLDER 2 of 3 — concert theme. Replace with a real VFX / video project. -->
+          <li class="work-card work-card--placeholder" data-category="vfx" data-video=""
+              data-large="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal" style="--d:2">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?fit=crop&amp;w=640&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?fit=crop&amp;w=480&amp;q=70&amp;fm=webp 480w, https://images.unsplash.com/photo-1514525253161-7a46d19cd819?fit=crop&amp;w=800&amp;q=70&amp;fm=webp 800w"
+                     sizes="(min-width: 900px) 33vw, 100vw" width="800" height="800"
+                     alt="Placeholder photo: live concert with stage lighting" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">VFX / Video</span><span class="tag tag--ph">Placeholder</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">Your next project</button></h3>
+                <p class="work-card__metric">Add a headline result here</p>
+                <div class="work-card__more"><p class="work-card__desc">Placeholder: swap in a real video or VFX project, with a one-line summary of the brief.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+          <!-- PLACEHOLDER 3 of 3 — event theme. Replace with a real PR / event project. -->
+          <li class="work-card work-card--placeholder" data-category="pr" data-video=""
+              data-large="https://images.unsplash.com/photo-1511578314322-379afb476865?fit=crop&amp;w=1400&amp;q=75&amp;fm=webp">
+            <article class="work-card__inner reveal" style="--d:3">
+              <div class="work-card__media">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?fit=crop&amp;w=640&amp;q=70&amp;fm=webp"
+                     srcset="https://images.unsplash.com/photo-1511578314322-379afb476865?fit=crop&amp;w=480&amp;q=70&amp;fm=webp 480w, https://images.unsplash.com/photo-1511578314322-379afb476865?fit=crop&amp;w=800&amp;q=70&amp;fm=webp 800w"
+                     sizes="(min-width: 900px) 33vw, 100vw" width="800" height="800"
+                     alt="Placeholder photo: crowd at a live event" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__top"><span class="tag">PR / Event</span><span class="tag tag--ph">Placeholder</span></div>
+              <div class="work-card__body">
+                <h3 class="work-card__title"><button type="button" class="work-card__open" aria-haspopup="dialog">Your next project</button></h3>
+                <p class="work-card__metric">Add a headline result here</p>
+                <div class="work-card__more"><p class="work-card__desc">Placeholder: swap in a real PR or event project, with a one-line summary of the brief.</p></div>
+              </div>
+              <span class="work-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 5. SERVICES ============================== -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head section__head--split reveal">
+          <div>
+            <p class="label"><b>02</b> / What we do</p>
+            <h2 class="display section-title" id="services-title">Four crafts. One standard: loud.</h2>
+          </div>
+          <p class="section__intro">Pick one craft or bundle all four. Every project is scoped to a fixed price before we start.</p>
+        </div>
+
+        <!-- data-preview = the image that follows the cursor on desktop hover. Swap for your own work. -->
+        <ol class="services__list" data-services>
+
+          <li class="service reveal" data-service="Graphic Design"
+              data-preview="https://images.unsplash.com/photo-1626785774573-4b799315345d?fit=crop&amp;w=600&amp;q=70&amp;fm=webp">
+            <h3 class="service__head">
+              <button type="button" class="service__toggle" id="svc-1-btn" aria-expanded="false" aria-controls="svc-1-panel">
+                <span class="service__num" aria-hidden="true">01</span>
+                <span class="service__title">Graphic Design</span>
+                <span class="service__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="service__panel" id="svc-1-panel" role="region" aria-labelledby="svc-1-btn">
+              <div class="service__panel-inner">
+                <ul class="service__items">
+                  <li>Brand identity &amp; guidelines</li>
+                  <li>Motion graphic kits</li>
+                  <li>Custom merch &amp; apparel</li>
+                  <li>Stage visuals &amp; keynotes</li>
+                  <li>Social media templates</li>
+                </ul>
+                <a class="service__brief" href="#contact" data-brief-link="Graphic Design">Brief us <span aria-hidden="true">→</span><span class="sr-only"> about Graphic Design</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="service reveal" data-service="VFX & Video"
+              data-preview="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?fit=crop&amp;w=600&amp;q=70&amp;fm=webp">
+            <h3 class="service__head">
+              <button type="button" class="service__toggle" id="svc-2-btn" aria-expanded="false" aria-controls="svc-2-panel">
+                <span class="service__num" aria-hidden="true">02</span>
+                <span class="service__title">VFX &amp; Video Editing</span>
+                <span class="service__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="service__panel" id="svc-2-panel" role="region" aria-labelledby="svc-2-btn">
+              <div class="service__panel-inner">
+                <ul class="service__items">
+                  <li>Aftermovies</li>
+                  <li>Commercial &amp; teaser cuts</li>
+                  <li>CGI &amp; 3D motion overlays</li>
+                  <li>Cinematic colour grading</li>
+                  <li>Sound design &amp; mix</li>
+                </ul>
+                <a class="service__brief" href="#contact" data-brief-link="VFX & Video">Brief us <span aria-hidden="true">→</span><span class="sr-only"> about VFX and Video Editing</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="service reveal" data-service="Photography"
+              data-preview="https://images.unsplash.com/photo-1469334031218-e382a71b716b?fit=crop&amp;w=600&amp;q=70&amp;fm=webp">
+            <h3 class="service__head">
+              <button type="button" class="service__toggle" id="svc-3-btn" aria-expanded="false" aria-controls="svc-3-panel">
+                <span class="service__num" aria-hidden="true">03</span>
+                <span class="service__title">Photography</span>
+                <span class="service__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="service__panel" id="svc-3-panel" role="region" aria-labelledby="svc-3-btn">
+              <div class="service__panel-inner">
+                <ul class="service__items">
+                  <li>Live stage &amp; festival coverage</li>
+                  <li>Fashion &amp; lookbooks</li>
+                  <li>Product &amp; commercial stills</li>
+                  <li>Artist &amp; executive portraits</li>
+                  <li>Same-day rush edits</li>
+                </ul>
+                <a class="service__brief" href="#contact" data-brief-link="Photography">Brief us <span aria-hidden="true">→</span><span class="sr-only"> about Photography</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="service reveal" data-service="PR & Event Media"
+              data-preview="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?fit=crop&amp;w=600&amp;q=70&amp;fm=webp">
+            <h3 class="service__head">
+              <button type="button" class="service__toggle" id="svc-4-btn" aria-expanded="false" aria-controls="svc-4-panel">
+                <span class="service__num" aria-hidden="true">04</span>
+                <span class="service__title">PR &amp; Event Media</span>
+                <span class="service__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="service__panel" id="svc-4-panel" role="region" aria-labelledby="svc-4-btn">
+              <div class="service__panel-inner">
+                <ul class="service__items">
+                  <li>Sponsor pitch decks &amp; outreach</li>
+                  <li>Press releases &amp; media relations</li>
+                  <li>VIP / chief guest handling</li>
+                  <li>Live social takeovers</li>
+                  <li>Post-event analytics reports</li>
+                </ul>
+                <a class="service__brief" href="#contact" data-brief-link="PR & Event Media">Brief us <span aria-hidden="true">→</span><span class="sr-only"> about PR and Event Media</span></a>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+
+      <!-- Image that follows the cursor over the service rows (desktop + mouse only). Filled lazily by script.js. -->
+      <div class="service-preview" aria-hidden="true" data-service-preview>
+        <img alt="" width="300" height="375" decoding="async">
+        <img alt="" width="300" height="375" decoding="async">
+        <img alt="" width="300" height="375" decoding="async">
+        <img alt="" width="300" height="375" decoding="async">
+      </div>
+    </section>
+
+    <!-- [phase-3-insert] -->
 
   </main>
 
   <!-- [footer-insert] -->
+
+  <!-- Project lightbox. script.js fills it from the clicked work card (image = data-large,
+       text = card content, video = data-video). Native <dialog>: focus trap + Esc come for free. -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <button type="button" class="modal__close" aria-label="Close project details" data-modal-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__grid">
+        <div class="modal__media"><img alt="" width="1400" height="1000" data-modal-img></div>
+        <div class="modal__content">
+          <div class="modal__meta"><span class="tag" data-modal-tag></span><span class="year" data-modal-year></span></div>
+          <h3 class="display modal__title" id="modal-title" data-modal-title></h3>
+          <p class="modal__desc" data-modal-desc></p>
+          <p class="modal__metric" data-modal-metric></p>
+          <!-- VIDEO EMBED SLOT: filled from the card's data-video attribute (YouTube/Vimeo embed URL). -->
+          <div class="modal__video" data-modal-video>
+            <p class="modal__video-ph">Project film goes here<span>Add an embed URL in this card's <code>data-video</code> attribute.</span></p>
+          </div>
+          <a class="btn btn--primary" href="#contact" data-modal-cta>Start a project like this</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <noscript><style>.cursor{display:none}</style></noscript>
 </body>
