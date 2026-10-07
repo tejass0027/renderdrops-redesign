@@ -125,6 +125,9 @@
     if (!select || !value) return;
     select.value = value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
+    select.classList.remove('is-prefilled');
+    void select.offsetWidth; // restart the highlight animation
+    select.classList.add('is-prefilled');
   };
   $$('[data-brief-link]').forEach((a) => {
     a.addEventListener('click', () => preselectService(a.dataset.briefLink));
@@ -291,5 +294,92 @@
     }
   }
 
-  /* [phase-3-js-insert] */
+  /* --- Contact form: inline validation, loading + success states ----- */
+  const form = $('#contact-form');
+  if (form) {
+    form.noValidate = true; // we show our own inline messages (native validation still works without JS)
+
+    const submitBtn = $('[data-submit]', form);
+    const label = $('.btn__label', submitBtn);
+    const statusEl = $('[data-form-status]', form);
+    const success = $('[data-form-success]');
+    const endpoint = form.getAttribute('action') || '';
+    const isDemo = endpoint.includes('YOUR_FORM_ID'); // Formspree ID not set yet → simulate success
+
+    const rules = {
+      name: (v) => v.trim().length >= 2 || 'Please tell us your name.',
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter a valid email so we can reply.',
+      idea: (v) => v.trim().length >= 10 || 'Tell us a little more. A sentence or two is plenty.',
+    };
+    const fieldFor = (name) => form.elements[name];
+    const errorFor = (name) => $(`#${name}-error`, form);
+
+    const validate = (name) => {
+      const input = fieldFor(name);
+      const result = rules[name](input.value);
+      const message = result === true ? '' : result;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      errorFor(name).textContent = message;
+      return !message;
+    };
+
+    Object.keys(rules).forEach((name) => {
+      const input = fieldFor(name);
+      input.addEventListener('blur', () => { if (input.value || input.getAttribute('aria-invalid')) validate(name); });
+      input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') validate(name); });
+    });
+
+    const setLoading = (on) => {
+      submitBtn.classList.toggle('is-loading', on);
+      submitBtn.setAttribute('aria-busy', String(on));
+      submitBtn.disabled = on;
+      label.textContent = on ? 'Sending…' : 'Send brief';
+    };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    const showSuccess = () => {
+      form.hidden = true;
+      success.hidden = false;
+      success.focus({ preventScroll: true });
+      success.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = '';
+      const results = Object.keys(rules).map(validate);
+      if (results.includes(false)) {
+        const firstBad = Object.keys(rules).find((n) => fieldFor(n).getAttribute('aria-invalid') === 'true');
+        fieldFor(firstBad).focus();
+        return;
+      }
+      if (form.elements._gotcha && form.elements._gotcha.value) { showSuccess(); return; } // bot: pretend it worked
+
+      setLoading(true);
+      try {
+        if (isDemo) {
+          console.warn('[RenderDrops] Formspree ID not set: demo mode, nothing was sent. See the comment above the form in index.html.');
+          await wait(1400);
+        } else {
+          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('bad response');
+        }
+        showSuccess();
+        form.reset();
+      } catch (err) {
+        statusEl.textContent = 'Something went wrong sending your brief. Please try again, or email hello@renderdrops.in directly.';
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    $('[data-form-reset]').addEventListener('click', () => {
+      success.hidden = true;
+      form.hidden = false;
+      Object.keys(rules).forEach((n) => { fieldFor(n).removeAttribute('aria-invalid'); errorFor(n).textContent = ''; });
+      fieldFor('name').focus();
+    });
+  }
+
+  /* [done] */
 })();

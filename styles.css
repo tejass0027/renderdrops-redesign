@@ -272,10 +272,10 @@ html:not(.js) .nav__links a { font-size: .75rem; }
 .hero__title {
   font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
   color: var(--text-h);
-  font-size: clamp(3.4rem, min(12.2vw, 21vh), 9.5rem);
+  font-size: clamp(2.9rem, min(14.2vw, 21vh), 9.5rem);
   line-height: .94; letter-spacing: .005em;
-  max-width: 11.5em;
 }
+.hero__title .line { display: block; white-space: nowrap; }
 /* Word-by-word reveal: each word slides up out of an overflow mask.
    The hidden state only lives inside the animation, so if animations are off the text is simply visible. */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .07em .02em .03em; margin: -.07em 0 -.03em; }
@@ -696,7 +696,112 @@ html.modal-open { overflow: hidden; }
 .crew__text { color: var(--text); }
 .crew__text strong { color: var(--text-h); font-weight: 600; }
 
-/* [phase-4-css-insert] */
+/* === 10. Contact =================================================== */
+.contact__grid { display: grid; gap: 4rem; }
+@media (min-width: 900px) {
+  .contact__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+}
+
+.form__grid { display: grid; gap: 1.75rem 2rem; }
+@media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+.field { display: grid; gap: .5rem; align-content: start; }
+.field label { font: 500 .75rem/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+.req { color: var(--text-h); }
+
+.field input, .field select, .field textarea {
+  width: 100%; padding: .85rem 0; border: 0; border-bottom: 1.5px solid #6B6B6B; border-radius: 0;
+  background: transparent; color: var(--text-h); font-size: 1.0625rem; line-height: 1.4;
+  transition: border-color .3s, box-shadow .3s;
+}
+.field textarea { min-height: 150px; resize: vertical; }
+.field ::placeholder { color: var(--muted); opacity: 1; }
+.field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: #A0A0A0; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: none; border-bottom-color: var(--accent); box-shadow: 0 1.5px 0 var(--accent);
+}
+.field select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23C8C8C8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E") right .15rem center / 14px no-repeat;
+}
+.field select option { background: var(--surface); color: var(--text-h); }
+.field [aria-invalid="true"] { border-bottom-color: var(--accent); }
+.field__error { min-height: 0; font-size: .875rem; line-height: 1.4; color: #FF8A8F; }
+.field__error:empty { display: none; }
+.field select.is-prefilled { animation: prefill 1.6s var(--ease); }
+@keyframes prefill { 0%, 60% { border-bottom-color: var(--accent); box-shadow: 0 1.5px 0 var(--accent); } 100% { box-shadow: 0 0 0 transparent; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
+.btn--lg { min-height: 56px; padding-inline: 2.25rem; font-size: .875rem; }
+.form__note { font-size: .8125rem; color: var(--muted); }
+.form__status { margin-top: 1.25rem; font-size: .9375rem; color: #FF8A8F; }
+.form__status:empty { display: none; }
+
+/* Loading state */
+.btn[data-submit] { position: relative; }
+.btn__spinner { display: none; width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+.btn[data-submit].is-loading { pointer-events: none; opacity: .9; }
+.btn[data-submit].is-loading .btn__spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Success state */
+.form-success { display: grid; justify-items: start; gap: 1.25rem; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 10px; background: var(--surface); outline: none; }
+.form-success[hidden] { display: none; }
+.form-success__tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; }
+.form-success__title { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.form-success p:not(.form-success__tick) { max-width: 44ch; font-size: 1.0625rem; }
+
+/* Right column */
+.contact__side { display: grid; gap: 2.75rem; align-content: start; }
+.side__title { font: 400 clamp(1.75rem, 3vw, 2.25rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: var(--text-h); }
+.steps { margin-top: -1.25rem; }
+.steps li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+.steps li:last-child { border-bottom: 1px solid var(--border); }
+.steps__n { padding-top: .35rem; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .12em; color: var(--muted); }
+.steps strong { display: block; margin-bottom: .35rem; font: 400 1.5rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: var(--text-h); }
+.steps p { max-width: 38ch; font-size: .9375rem; }
+
+.channels { display: grid; gap: 1rem; justify-items: start; }
+.channels__label { font: 500 .75rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.channels__list { display: grid; gap: .5rem; }
+.channels__list a {
+  font-size: 1.1875rem; font-weight: 500; color: var(--text-h); text-decoration: underline;
+  text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .3em;
+  transition: text-decoration-color .3s;
+}
+.channels__list a:hover { text-decoration-color: var(--text-h); }
+.btn--wa { margin-top: .5rem; }
+
+/* === 11. Footer ==================================================== */
+.site-footer { position: relative; overflow: hidden; border-top: 1px solid var(--border); padding-top: clamp(3rem, 6vw, 5rem); }
+.footer__top { display: grid; gap: 2.5rem; }
+@media (min-width: 768px) { .footer__top { grid-template-columns: 1.3fr 1fr 1fr; } }
+.footer__head { margin-bottom: 1.1rem; font: 500 .75rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.footer__col ul { display: grid; gap: .55rem; }
+.footer__col a { color: var(--text-h); text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat; transition: background-size .45s var(--ease); padding-bottom: 2px; }
+.footer__col a:hover { background-size: 100% 2px; }
+.footer__place { color: var(--text-h); }
+.footer__tag { margin-top: .5rem; font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.footer__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: .875rem; color: var(--muted);
+}
+.footer__hiring { color: var(--text); text-decoration: none; border-bottom: 1px solid #555; padding-bottom: 2px; transition: color .3s, border-color .3s; }
+.footer__hiring:hover { color: var(--text-h); border-color: var(--accent); }
+
+/* Giant wordmark: sized to the exact width of its container (Anton "RENDERDROPS" = 5.157em wide). */
+.footer__wordmark { container-type: inline-size; margin-top: clamp(1.5rem, 4vw, 3rem); padding-inline: var(--gutter); line-height: 1; overflow: hidden; }
+.footer__wordmark span {
+  display: block; padding-bottom: .04em;
+  font: 400 19.35vw/1.08 var(--font-display); font-size: calc(100cqw * .1935);
+  text-transform: uppercase; white-space: nowrap; letter-spacing: 0; color: #EDEDED;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, rgba(0, 0, 0, .12) 100%);
+  mask-image: linear-gradient(180deg, #000 35%, rgba(0, 0, 0, .12) 100%);
+}
+
+/* [phase-5-css-insert] */
 
 /* === Reduced motion: switch every animation & transition off ======= */
 @media (prefers-reduced-motion: reduce) {
