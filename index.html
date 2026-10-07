@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RenderDrops | Creative Studio in Bangalore — Design, VFX, PR</title>
+  <meta name="description" content="RenderDrops is a student-run creative studio in Bangalore: graphic design, VFX &amp; video editing, photography and PR/event media. Shoot-to-screen in 48 hours.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://www.renderdrops.in/">
+
+  <!-- Open Graph / Twitter (image URLs must stay ABSOLUTE for link previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RenderDrops">
+  <meta property="og:title" content="RenderDrops — We make ideas impossible to ignore.">
+  <meta property="og:description" content="A student-run creative studio from Bangalore building visuals, motion, media and experiences. Design, VFX/video, photography and PR/event media.">
+  <meta property="og:url" content="https://www.renderdrops.in/">
+  <meta property="og:image" content="https://www.renderdrops.in/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RenderDrops — We make ideas impossible to ignore.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RenderDrops — We make ideas impossible to ignore.">
+  <meta name="twitter:description" content="A student-run creative studio from Bangalore. Design, VFX/video, photography and PR/event media.">
+  <meta name="twitter:image" content="https://www.renderdrops.in/og-image.jpg">
+  <meta name="twitter:image:alt" content="RenderDrops — We make ideas impossible to ignore.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Progressive enhancement flag. Content is fully visible without JS; if script.js
+       fails to run within 4s the reveal animations are switched off so nothing stays hidden. -->
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__rd) document.documentElement.classList.add('no-reveal'); }, 4000);
+  </script>
+
+  <!-- Fonts: Anton (display), Inter (body), JetBrains Mono (labels). Non-blocking load. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"></noscript>
+
+  <!-- Hero poster is the LCP element: fetch it early -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&amp;fit=crop&amp;w=1400&amp;q=55&amp;fm=webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============================== 1. NAVBAR ============================== -->
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="RenderDrops — back to top">RENDERDROPS<span class="logo__dot" aria-hidden="true"></span></a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary nav__cta" href="#contact">Start a Project</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span class="nav__bar" aria-hidden="true"></span>
+        <span class="nav__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen mobile menu. Sits outside <header> on purpose: the header's backdrop-filter
+       would otherwise become the containing block for this fixed overlay. -->
+  <div class="menu" id="menu">
+    <nav class="menu__nav" aria-label="Mobile">
+      <ul>
+        <li style="--i:0"><a href="#work"><span class="menu__n" aria-hidden="true">01</span>Work</a></li>
+        <li style="--i:1"><a href="#services"><span class="menu__n" aria-hidden="true">02</span>Services</a></li>
+        <li style="--i:2"><a href="#about"><span class="menu__n" aria-hidden="true">03</span>About</a></li>
+        <li style="--i:3"><a href="#team"><span class="menu__n" aria-hidden="true">04</span>Team</a></li>
+        <li style="--i:4"><a href="#contact"><span class="menu__n" aria-hidden="true">05</span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu__foot" style="--i:5">
+      <a class="btn btn--primary" href="#contact">Start a Project</a>
+      <a class="menu__mail" href="mailto:hello@renderdrops.in">hello@renderdrops.in</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============================== 2. HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <!--
+          ┌─ DROP YOUR AFTERMOVIE HERE ───────────────────────────────────────────────┐
+          │ 1. Put the MP4 at  assets/video/aftermovie.mp4  (H.264, 1080p, no audio,   │
+          │    keep it under ~6 MB / 10–15s loop so mobile stays fast).                │
+          │ 2. Uncomment the <source> line below.                                      │
+          │ The poster image shows until the video loads and is the fallback if it     │
+          │ never does (data saver, reduced motion, slow networks).                    │
+          └────────────────────────────────────────────────────────────────────────────┘
+        -->
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" tabindex="-1"
+               poster="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&amp;fit=crop&amp;w=1400&amp;q=55&amp;fm=webp">
+          <!-- <source src="assets/video/aftermovie.mp4" type="video/mp4"> -->
+        </video>
+        <div class="hero__shade"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="label hero__label">Design — Create — Shoot — Edit</p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="w" style="--i:0"><span>WE</span></span>
+          <span class="w" style="--i:1"><span>MAKE</span></span>
+          <span class="w" style="--i:2"><span>IDEAS</span></span>
+          <span class="w w--accent" style="--i:3"><span>IMPOSSIBLE</span></span>
+          <span class="w" style="--i:4"><span>TO</span></span>
+          <span class="w" style="--i:5"><span>IGNORE.</span></span>
+        </h1>
+
+        <p class="hero__sub">A creative studio building visuals, motion, media and experiences — student energy, production muscle, real-world results.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#work">View Work</a>
+          <a class="btn btn--outline" href="#contact">Work With Us</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="hero__stats">
+          <li><strong>10K+</strong><span>Live Audience</span></li>
+          <li><strong>4</strong><span>Sponsor Wins</span></li>
+          <li><strong>48H</strong><span>Shoot-to-Screen</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 3. MARQUEE ============================== -->
+    <div class="marquee" aria-label="What we do: design, VFX and video, photography, PR and event media">
+      <div class="marquee__track">
+        <ul class="marquee__group">
+          <li>Design</li><li>VFX / Video</li><li>Photography</li><li>PR / Event</li>
+        </ul>
+        <!-- Decorative duplicates so the loop is seamless on very wide screens -->
+        <ul class="marquee__group" aria-hidden="true">
+          <li>Design</li><li>VFX / Video</li><li>Photography</li><li>PR / Event</li>
+        </ul>
+        <ul class="marquee__group" aria-hidden="true">
+          <li>Design</li><li>VFX / Video</li><li>Photography</li><li>PR / Event</li>
+        </ul>
+        <ul class="marquee__group" aria-hidden="true">
+          <li>Design</li><li>VFX / Video</li><li>Photography</li><li>PR / Event</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- [phase-2-insert] -->
+
+  </main>
+
+  <!-- [footer-insert] -->
+
+  <noscript><style>.cursor{display:none}</style></noscript>
+</body>
+</html>
