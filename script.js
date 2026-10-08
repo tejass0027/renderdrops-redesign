@@ -112,6 +112,45 @@
     }
   }
 
+  /* --- Hero: stats count up --------------------------------------------
+     The real values live in the HTML (SEO, no-JS, reduced motion). We reset them to 0 right away, before the CSS
+     fade-in reveals them (~1.15 s in), then count up to the real number. */
+  if (!reduceMotion.matches) {
+    const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+    $$('.hero__stats strong[data-count]').forEach((el, i) => {
+      const end = Number(el.dataset.count), suffix = el.dataset.suffix || '';
+      el.textContent = '0' + suffix;
+      setTimeout(() => {
+        const t0 = performance.now(), duration = 1600;
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / duration);
+          el.textContent = Math.round(end * easeOut(p)) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 1150 + i * 130);
+    });
+  }
+
+  /* --- Hero: gentle mouse parallax on the background (mouse only) ------- */
+  const hero = $('.hero'), heroMedia = $('.hero__media');
+  if (hero && heroMedia && finePointer.matches && !reduceMotion.matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+      heroMedia.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.06)`;
+      raf = (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) ? requestAnimationFrame(tick) : 0;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * -28;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * -18;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+  }
+
   /* --- Custom cursor: a red arrow, mouse only, never on touch -------- */
   const pointer = $('.cursor');
   if (pointer && finePointer.matches && !reduceMotion.matches) {
