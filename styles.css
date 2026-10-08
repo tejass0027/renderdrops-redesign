@@ -3,6 +3,14 @@
    Sections of this file follow the page order. Search for "=== " to jump.
    ===================================================================== */
 
+/* @critical — inlined into index.html by tools/sync-critical-css.mjs (above-the-fold CSS) */
+
+/* Metric-matched fallbacks. The web fonts arrive after first paint (see <head>), so these local faces are
+   scaled to occupy the same space as Anton / Inter / JetBrains Mono and the swap barely moves anything. */
+@font-face { font-family: 'Anton Fallback'; src: local('Impact'); size-adjust: 93.82%; ascent-override: 125.8%; descent-override: 35.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.35%; ascent-override: 90.4%; descent-override: 22.4%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono Fallback'; src: local('Courier New'); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+
 /* === Tokens ======================================================== */
 :root {
   --bg: #0A0A0A;
@@ -14,9 +22,9 @@
   --text: #C8C8C8;            /* body: ~12:1 on --bg */
   --muted: #8A8A8A;           /* labels: 5.3:1 on --surface, 5.6:1 on --bg */
 
-  --font-display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Anton', 'Anton Fallback', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --max: 1200px;
   --gutter: 20px;
@@ -258,12 +266,12 @@ html:not(.js) .nav__links a { font-size: .75rem; }
 }
 .hero__video {
   width: 100%; height: 100%; object-fit: cover;
-  filter: saturate(.55) contrast(1.05) brightness(.55);
 }
 .hero__shade {
   position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, .6) 0%, rgba(10, 10, 10, .2) 35%, rgba(10, 10, 10, .82) 78%, var(--bg) 100%);
+    linear-gradient(180deg, rgba(10, 10, 10, .6) 0%, rgba(10, 10, 10, .2) 35%, rgba(10, 10, 10, .82) 78%, var(--bg) 100%),
+    rgba(14, 14, 16, .5); /* muted + darkened without a CSS filter on the <video> (filters re-render every frame) */
 }
 
 .hero__inner { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
@@ -318,6 +326,21 @@ html:not(.js) .nav__links a { font-size: .75rem; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* The cursor preview sits before <main> in the DOM, so it must be out of flow from the very first paint
+   (its full styling lives further down, in the non-critical part). Otherwise it would push the hero down
+   until styles.css arrives. */
+.service-preview { position: fixed; left: 0; top: 0; display: none; }
+/* @end-critical */
+
+/* Rendering performance: below-the-fold sections are skipped until they near the viewport.
+   (The position:fixed cursor preview lives outside #services for this reason: containment makes a
+   section the containing block of its fixed descendants.) */
+.work, .services, .manifesto, .testimonials, .partners, .team, .contact, .site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.inr { font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; letter-spacing: 0; margin-right: .08em; }
+
 /* === 4. Selected work ============================================= */
 .filters {
   display: flex; gap: .5rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
@@ -365,7 +388,7 @@ html:not(.js) .nav__links a { font-size: .75rem; }
 .tag {
   display: inline-flex; align-items: center; min-height: 28px; padding: 0 .75rem;
   border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
-  background: rgba(10, 10, 10, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: rgba(10, 10, 10, .78);
   font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff;
 }
 .year { font: 500 .75rem/1 var(--font-mono); letter-spacing: .12em; color: #E6E6E6; }
@@ -641,7 +664,7 @@ html.modal-open { overflow: hidden; }
 .plogo--garage { --c: #F2A33A; font: 400 clamp(1.5rem, 2.6vw, 1.9rem)/1.05 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
 .plogo--salon { --c: #E9DCC9; font: 300 italic clamp(1.5rem, 2.8vw, 2rem)/1 var(--font-body); letter-spacing: .01em; }
 .plogo--salon small { display: block; margin-top: .45rem; font: 500 .6rem/1 var(--font-mono); font-style: normal; letter-spacing: .45em; text-transform: uppercase; }
-.plogo--groove { --c: #9B8CFF; font: 700 clamp(1.3rem, 2.4vw, 1.75rem)/1 var(--font-mono); letter-spacing: -.02em; }
+.plogo--groove { --c: #9B8CFF; font: 500 clamp(1.3rem, 2.4vw, 1.75rem)/1 var(--font-mono); letter-spacing: -.02em; }
 .plogo--cola { --c: #FF4D52; font: italic 400 clamp(1.75rem, 3vw, 2.3rem)/1 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
 @media (min-width: 900px) {
   .partners__row { grid-template-columns: repeat(4, 1fr); }
@@ -801,8 +824,7 @@ html.modal-open { overflow: hidden; }
   mask-image: linear-gradient(180deg, #000 35%, rgba(0, 0, 0, .12) 100%);
 }
 
-/* [phase-5-css-insert] */
-
+/* @critical */
 /* === Reduced motion: switch every animation & transition off ======= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -816,3 +838,4 @@ html.modal-open { overflow: hidden; }
   .marquee__group[aria-hidden="true"] { display: none; }
   .marquee__group { flex-wrap: wrap; justify-content: center; }
 }
+/* @end-critical */
