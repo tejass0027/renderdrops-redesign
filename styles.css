@@ -538,8 +538,8 @@ html.modal-open { overflow: hidden; }
 /* The five deliverables as compact chips */
 .service__items { display: flex; flex-wrap: wrap; gap: .5rem; }
 .service__items li {
-  padding: .45rem .85rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(10, 10, 10, .45);
-  font-size: .8125rem; line-height: 1.2; color: var(--text);
+  padding: .4rem .85rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(10, 10, 10, .45);
+  font-size: 1rem; line-height: 1.2; color: var(--text);
   transition: border-color .3s, background-color .3s, color .3s;
 }
 .service__items li:hover { background: #fff; border-color: #fff; color: var(--bg); }
@@ -569,7 +569,7 @@ html.modal-open { overflow: hidden; }
 /* Desktop: four rows, everything visible. Left = small number over a one-line title; right = intro, chips, button. */
 @media (min-width: 900px) {
   .service {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center;
     padding-block: clamp(2rem, 3.2vw, 2.75rem);
   }
   .service::before { /* soft highlight that sweeps in on hover */
@@ -578,12 +578,12 @@ html.modal-open { overflow: hidden; }
     opacity: 0; transition: opacity .5s;
   }
   .service__toggle { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 0; cursor: default; }
-  .service__num { width: auto; }
+  .service__num { width: auto; font-size: .8125rem; }
   .service__num::after { content: ""; width: 28px; height: 2px; background: #3A3A3A; transition: width .5s var(--ease), background-color .4s; }
-  .service__title { flex: none; font-size: clamp(2.25rem, 4.2vw, 3.6rem); text-wrap: balance; }
+  .service__title { flex: none; font-size: clamp(2.75rem, 5.2vw, 4.5rem); text-wrap: balance; }
   .service__icon { display: none; }
   .service__panel-inner { padding-left: 0; }
-  .service__lead { margin-bottom: 1.1rem; font-size: 1.0625rem; line-height: 1.55; }
+  .service__lead { margin-bottom: 1.1rem; line-height: 1.55; }
   .service__brief { margin: 1.4rem 0 0; }
 }
 @media (min-width: 900px) and (hover: hover) {
