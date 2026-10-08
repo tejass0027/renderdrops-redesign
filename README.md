@@ -44,7 +44,7 @@ Everything below is deliberately fake or borrowed. **Do not launch until each li
 | 5 | **All work-card images** | 6 cards in `#work` (`src`, `srcset`, `data-large`) | **All six are Unsplash stock photos**, including the three real projects (AuraFesta, Flashmob, Sponsor Pulse). Swap in real stills. |
 | 6 | **3 "Your next project" cards** | `work-card--placeholder` items in `#work` | Replace with real projects (image, title, one-line description, metric). They're marked with a dashed "Placeholder" tag; remove it when done. |
 | 7 | **Project video embeds** | `data-video=""` on each work card | Paste a YouTube/Vimeo **embed** URL (e.g. `https://www.youtube-nocookie.com/embed/VIDEO_ID`) to fill the modal's video slot. Must be `https://`. |
-| 8 | **Services hover images** | `data-preview="…"` on the 4 `.service` rows | Four Unsplash stock images; replace with your own (600px wide). |
+| 8 | **Services photos** | `<figure class="service__media">` inside each of the 4 `.service` panels | Four Unsplash stock images (the photo on the card that appears when you hover or select a service). Replace with your own work, 900px wide or more. |
 | 9 | **Testimonials (3)** | `#testimonials` | Every quote, name and role is in `[square brackets]`. Replace with real words, **with the client's permission**, then delete the "Placeholder — replace" tag. |
 | 10 | **Sponsor logos (4)** | `#partners` | Currently text wordmarks. Swap in the real logos **only with each brand's written permission** (the HTML comment shows the `<img>` to paste; CSS handles greyscale-to-colour on hover). |
 | 11 | **Team photos (5)** | `#team` | Unsplash portraits of strangers sit under the real names. Replace with real photos, **all shot against the same background and lighting** (4:5, ≥720×900). If one is missing or fails to load, the card shows the person's initials on a dark tile instead. |
@@ -74,7 +74,7 @@ node tools/sync-critical-css.mjs
 (Node 18+, no installs.) If you forget, nothing breaks: the full `styles.css` loads right after and wins, you'd only see a brief flash of the old values on first paint. Edits outside those regions never need the script.
 
 **Rules to keep when changing the above-the-fold area:**
-- Anything that appears *before* `<main>` or in the first screen and is styled only in the non-critical part of `styles.css` will jump on load. (The cursor-preview `<div>` needed an out-of-flow rule in the critical CSS for exactly this reason.)
+- Anything that appears *before* `<main>` or in the first screen and is styled only in the non-critical part of `styles.css` will jump on load. Add its out-of-flow/size rules inside an `@critical` region.
 - The headline is three fixed lines (`.line`) so the web-font swap can't re-wrap it and shift the layout.
 
 ## How it behaves
@@ -82,6 +82,7 @@ node tools/sync-critical-css.mjs
 - **No popup on load.** The old site's popup is replaced by a quiet footer link.
 - **Without JavaScript:** all content is visible and styled, services lists are open, the form posts natively to Formspree. If `script.js` fails to run within 4 s, reveal animations switch themselves off so nothing stays hidden.
 - **`prefers-reduced-motion`:** every animation and transition is off, the marquee becomes a static wrapped list, the hero video is paused, the custom cursor never turns on.
+- **Services:** on desktop the four titles act as a selector (hover, click or Tab to show that service's photo card; one is always open). On phones and tablets it's an accordion. Without JavaScript all four panels are simply shown, stacked.
 - **Custom cursor** appears only for a mouse (`hover: hover` + `pointer: fine`), never on touch.
 - **Keyboard & screen readers:** skip link, visible focus rings, native `<dialog>` modal (focus trap + Esc), accordion with `aria-expanded`, inline form errors with `aria-invalid`/`role="alert"`, live-region status for the filter and the form.
 
@@ -91,12 +92,14 @@ Measured with Lighthouse 12 against a locally served build with gzip/brotli (as 
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | 99–100 | 100 | 100 | 100 |
-| Mobile (simulated slow 4G, 4× CPU) | median **88**, range 62–93 | 100 | 100 | 100 |
+| Desktop | 99–100 (median 100) | 100 | 100 | 100 |
+| Mobile (simulated slow 4G, 4× CPU) | median **96**, range 87–97 | 100 | 100 | 100 |
 
-**Read the mobile number with care.** It was measured on a slow development laptop (Lighthouse benchmark index ≈ 730; typical laptops score 1,000–3,000), and Lighthouse's simulated throttling multiplies that on top, so single runs swung by 30 points on identical code. Core metrics in the simulation were healthy (FCP ≈ 1.6 s, LCP ≈ 2.1 s, CLS ≈ 0); the remaining cost is main-thread time re-laying out text when the web fonts arrive. **Re-test the deployed site on PageSpeed Insights** (Google's servers, consistent hardware) and use the median of a few runs.
+**Read the mobile number with care.** It was measured on a slow development laptop (Lighthouse benchmark index ≈ 730; typical laptops score 1,000–3,000), and Lighthouse's simulated throttling multiplies that on top, so single runs vary by several points on identical code (an earlier build swung from 62 to 93). The figures above are medians of five runs. Core metrics in the simulation: FCP ≈ 1.4 s, LCP ≈ 2.0 s, CLS ≈ 0. **Re-test the deployed site on PageSpeed Insights** (Google's servers, consistent hardware) and use the median of a few runs.
 
-What was done for speed: critical CSS inlined; Google Fonts requested after first paint with metric-matched fallback fonts (no layout shift); `content-visibility: auto` on every below-the-fold section; `₹` set in a system font so the 83 KB Inter latin-extended file is never downloaded; no CSS `filter` on the hero video and no blur on the work-card tags (blur is kept only for the scrolled navbar and the modal backdrop); lazy-loaded WebP images with `srcset`, explicit dimensions and `fetchpriority` on the hero poster.
+What was done for speed: critical CSS inlined; Google Fonts requested after first paint with metric-matched fallback fonts (no layout shift); `content-visibility: auto` on every below-the-fold section (with placeholder heights measured at 375 / 768 / 1280 px in `styles.css`, plus a small script that re-aligns the page after an in-page link jump); `₹` set in a system font so the 83 KB Inter latin-extended file is never downloaded; no CSS `filter` on the hero video and no blur on the work-card tags (blur is kept only for the scrolled navbar and the modal backdrop); lazy-loaded WebP images with `srcset`, explicit dimensions and `fetchpriority` on the hero poster.
+
+**If you change the height of a section a lot** (adding services, many more projects), update its `--cis` placeholder height near the top of the non-critical CSS, or anchor links may land a little off until the page has been scrolled once.
 
 ## Browser support
 
