@@ -1,7 +1,103 @@
 # RenderDrops — redesign pitch
 
-Single-page redesign of renderdrops.in. Plain HTML + CSS + vanilla JS, no build step.
+A single-page redesign of **renderdrops.in** for the student-run studio from Bangalore. Plain HTML + CSS + vanilla JS: no framework, no build step, no dependencies. Open `index.html` or deploy the folder as it is.
 
-> Work in progress — built in phases. Full README (placeholder checklist) lands in Phase 4.
+```
+index.html      all content (readable by Google and link previews without JS)
+styles.css      the whole design system, in page order
+script.js       progressive enhancement: nav, reveal, filter, modal, form, cursor
+assets/         favicon.svg, apple-touch-icon.png, icon-512.png (+ drop video/logos here)
+og-image.jpg    1200×630 link-preview image (served at /og-image.jpg)
+robots.txt, sitemap.xml
+tools/sync-critical-css.mjs   optional dev script, see "Editing the CSS"
+```
 
-Run locally: `python -m http.server 5173` then open http://localhost:5173
+## Run locally
+
+```bash
+python -m http.server 5173
+```
+
+Then open http://localhost:5173. (Any static server works: `npx serve`, VS Code Live Server, …)
+
+## Deploy
+
+No build command and no output folder to configure.
+
+- **Vercel:** import the repo → Framework preset **Other** → leave build command empty → Deploy.
+- **Netlify:** import the repo → leave build command empty, publish directory `.` → Deploy.
+
+After deploying, check the link preview with the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and test performance on the live URL with [PageSpeed Insights](https://pagespeed.web.dev/).
+
+---
+
+## ⚠️ Placeholders the owner must replace
+
+Everything below is deliberately fake or borrowed. **Do not launch until each line is done.** Each place is also marked with an HTML comment in `index.html` that starts with `FORMSPREE`, `ADD REAL WORK`, `PLACEHOLDERS`, `SWAP IN REAL LOGOS`, `TEAM PHOTOS`, `WHATSAPP` or `DROP YOUR AFTERMOVIE HERE`. Search for those words.
+
+| # | What | Where | What to do |
+|---|------|-------|------------|
+| 1 | **Contact form endpoint** | `<form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID">` | Create a free form at [formspree.io](https://formspree.io), copy its ID, replace `YOUR_FORM_ID`. **Until then the form runs in demo mode:** it validates and shows the success message but sends nothing (the browser console says so). |
+| 2 | **WhatsApp number** | `href="https://wa.me/910000000000?…"` in the contact section | Replace `910000000000` with the number in international format, no `+`, spaces or dashes (e.g. `919876543210`). |
+| 3 | **Hero aftermovie video** | `<video class="hero__video">` in the hero | Save an MP4 (H.264, 1080p, no audio, 10–15 s loop, ideally under 6 MB) as `assets/video/aftermovie.mp4` and uncomment the `<source>` line. The poster image shows until it loads (and for data-saver / reduced-motion users). |
+| 4 | **Hero poster image** | `poster="…"` on the `<video>` **and** the `<link rel="preload" as="image">` in `<head>` | Both URLs must match so the preload is reused. Use a darkish 1400px-wide WebP of a real event. |
+| 5 | **All work-card images** | 6 cards in `#work` (`src`, `srcset`, `data-large`) | **All six are Unsplash stock photos**, including the three real projects (AuraFesta, Flashmob, Sponsor Pulse). Swap in real stills. |
+| 6 | **3 "Your next project" cards** | `work-card--placeholder` items in `#work` | Replace with real projects (image, title, one-line description, metric). They're marked with a dashed "Placeholder" tag; remove it when done. |
+| 7 | **Project video embeds** | `data-video=""` on each work card | Paste a YouTube/Vimeo **embed** URL (e.g. `https://www.youtube-nocookie.com/embed/VIDEO_ID`) to fill the modal's video slot. Must be `https://`. |
+| 8 | **Services hover images** | `data-preview="…"` on the 4 `.service` rows | Four Unsplash stock images; replace with your own (600px wide). |
+| 9 | **Testimonials (3)** | `#testimonials` | Every quote, name and role is in `[square brackets]`. Replace with real words, **with the client's permission**, then delete the "Placeholder — replace" tag. |
+| 10 | **Sponsor logos (4)** | `#partners` | Currently text wordmarks. Swap in the real logos **only with each brand's written permission** (the HTML comment shows the `<img>` to paste; CSS handles greyscale-to-colour on hover). |
+| 11 | **Team photos (5)** | `#team` | Unsplash portraits of strangers sit under the real names. Replace with real photos, **all shot against the same background and lighting** (4:5, ≥720×900). If one is missing or fails to load, the card shows the person's initials on a dark tile instead. |
+| 12 | **Crew avatars** | `.crew__avatars` | Stock faces. Swap or delete the row. |
+| 13 | **Open Graph image** | `og-image.jpg` | A generated card with the headline. Replace with a branded 1200×630 JPG at the same path if you want. |
+| 14 | **Numbers & claims** | hero stats, work metrics, partners intro | `10K+ live audience`, `4 sponsor wins`, `48H shoot-to-screen`, `₹1.5L+`, `15K+ impressions`, `15 creators`. Taken from the brief; **confirm each is accurate.** |
+| 15 | **Copy written for this pitch** | section intros (Work, Services, Partners), manifesto paragraphs, "What happens next" text, form success message, meta descriptions | Draft wording. Edit freely, but keep claims you can back up. |
+| 16 | **Contact details & domain** | `hello@renderdrops.in`, Instagram `@renderdropsco`, `https://www.renderdrops.in/` (canonical, OG, sitemap) | Confirm they're right. If the site lives on another domain, update the canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD and `sitemap.xml`. |
+| 17 | **"We're hiring creators →"** | footer | Opens an email. Point it at a form or careers page if you add one. |
+
+Image credits: all placeholder photography is from [Unsplash](https://unsplash.com) (free licence). Replace before launch.
+
+---
+
+## Editing
+
+**Brand colours and fonts:** the tokens are at the very top of `styles.css` (`--bg`, `--accent`, `--font-display`, …).
+
+**Add a work card:** copy an existing `<li class="work-card">` in `#work`. Set `data-category` to one of `design | vfx | photo | pr` (this drives the filter buttons and the modal's "Start a project like this" pre-select). The first card is the large one; later cards fill the bento grid automatically.
+
+**Editing the CSS:** `styles.css` is the single source of truth. A small slice (tokens, base, navbar, hero, marquee, reduced-motion; the parts between `/* @critical */` and `/* @end-critical */`) is also **inlined into `index.html`** so the first screen paints without waiting for the stylesheet. After changing anything *inside those regions*, run:
+
+```bash
+node tools/sync-critical-css.mjs
+```
+
+(Node 18+, no installs.) If you forget, nothing breaks: the full `styles.css` loads right after and wins, you'd only see a brief flash of the old values on first paint. Edits outside those regions never need the script.
+
+**Rules to keep when changing the above-the-fold area:**
+- Anything that appears *before* `<main>` or in the first screen and is styled only in the non-critical part of `styles.css` will jump on load. (The cursor-preview `<div>` needed an out-of-flow rule in the critical CSS for exactly this reason.)
+- The headline is three fixed lines (`.line`) so the web-font swap can't re-wrap it and shift the layout.
+
+## How it behaves
+
+- **No popup on load.** The old site's popup is replaced by a quiet footer link.
+- **Without JavaScript:** all content is visible and styled, services lists are open, the form posts natively to Formspree. If `script.js` fails to run within 4 s, reveal animations switch themselves off so nothing stays hidden.
+- **`prefers-reduced-motion`:** every animation and transition is off, the marquee becomes a static wrapped list, the hero video is paused, the custom cursor never turns on.
+- **Custom cursor** appears only for a mouse (`hover: hover` + `pointer: fine`), never on touch.
+- **Keyboard & screen readers:** skip link, visible focus rings, native `<dialog>` modal (focus trap + Esc), accordion with `aria-expanded`, inline form errors with `aria-invalid`/`role="alert"`, live-region status for the filter and the form.
+
+## Performance notes
+
+Measured with Lighthouse 12 against a locally served build with gzip/brotli (as Vercel/Netlify do):
+
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Desktop | 99–100 | 100 | 100 | 100 |
+| Mobile (simulated slow 4G, 4× CPU) | median **88**, range 62–93 | 100 | 100 | 100 |
+
+**Read the mobile number with care.** It was measured on a slow development laptop (Lighthouse benchmark index ≈ 730; typical laptops score 1,000–3,000), and Lighthouse's simulated throttling multiplies that on top, so single runs swung by 30 points on identical code. Core metrics in the simulation were healthy (FCP ≈ 1.6 s, LCP ≈ 2.1 s, CLS ≈ 0); the remaining cost is main-thread time re-laying out text when the web fonts arrive. **Re-test the deployed site on PageSpeed Insights** (Google's servers, consistent hardware) and use the median of a few runs.
+
+What was done for speed: critical CSS inlined; Google Fonts requested after first paint with metric-matched fallback fonts (no layout shift); `content-visibility: auto` on every below-the-fold section; `₹` set in a system font so the 83 KB Inter latin-extended file is never downloaded; no CSS `filter` on the hero video and no blur on the work-card tags (blur is kept only for the scrolled navbar and the modal backdrop); lazy-loaded WebP images with `srcset`, explicit dimensions and `fetchpriority` on the hero poster.
+
+## Browser support
+
+Current Chrome, Edge, Safari and Firefox. Uses `<dialog>`, `:has()`, `content-visibility`, container query units and `backdrop-filter`; each degrades to a working (plainer) page in older browsers.
