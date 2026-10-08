@@ -89,34 +89,27 @@
     }
   }
 
-  /* --- Custom cursor (mouse only, never on touch) -------------------- */
-  const dot = $('.cursor');
-  if (dot && finePointer.matches && !reduceMotion.matches) {
-    let x = 0, y = 0, tx = 0, ty = 0, running = false;
+  /* --- Custom cursor: a red arrow, mouse only, never on touch -------- */
+  const pointer = $('.cursor');
+  if (pointer && finePointer.matches && !reduceMotion.matches) {
+    let shown = false;
     const interactive = 'a, button, summary, label, select, [data-cursor]';
-
-    const loop = () => {
-      x += (tx - x) * 0.22;
-      y += (ty - y) * 0.22;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      requestAnimationFrame(loop);
-    };
 
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      tx = e.clientX; ty = e.clientY;
-      if (!running) {
-        running = true; x = tx; y = ty;
+      // No easing: the arrow's tip must sit exactly where clicks will land.
+      pointer.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      if (!shown) {
+        shown = true;
         root.classList.add('has-cursor');
-        dot.classList.add('is-on');
-        requestAnimationFrame(loop);
+        pointer.classList.add('is-on');
       }
       const t = e.target;
-      dot.classList.toggle('is-link', !!t.closest(interactive));
-      dot.classList.toggle('is-text', !!t.closest('input, textarea, dialog'));
+      pointer.classList.toggle('is-link', !!t.closest(interactive));
+      pointer.classList.toggle('is-text', !!t.closest('input, textarea, select, dialog'));
     }, { passive: true });
-    root.addEventListener('mouseleave', () => dot.classList.remove('is-on'));
-    root.addEventListener('mouseenter', () => { if (running) dot.classList.add('is-on'); });
+    root.addEventListener('mouseleave', () => pointer.classList.remove('is-on'));
+    root.addEventListener('mouseenter', () => { if (shown) pointer.classList.add('is-on'); });
   }
 
   /* --- Contact pre-select (used by service "Brief us" links + modal CTA) -- */
