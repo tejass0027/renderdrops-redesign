@@ -403,16 +403,17 @@ html:not(.js) .nav__links a { font-size: .75rem; }
   contain-intrinsic-size: auto var(--cis, 900px); /* placeholder height until first render; close to the real ones so anchor jumps land right */
 }
 /* mobile, tablet, desktop (measured at 375 / 768 / 1280) */
-.work { --cis: 2860px; } .services { --cis: 1330px; } .manifesto { --cis: 980px; } .testimonials { --cis: 1140px; }
+.work { --cis: 2860px; } .services { --cis: 1800px; } .manifesto { --cis: 980px; } .testimonials { --cis: 1140px; }
 .partners { --cis: 545px; } .team { --cis: 1440px; } .contact { --cis: 1740px; } .site-footer { --cis: 720px; }
 @media (min-width: 640px) {
-  .work { --cis: 1880px; } .services { --cis: 1450px; } .manifesto { --cis: 930px; } .testimonials { --cis: 1050px; }
+  .work { --cis: 1880px; } .services { --cis: 1900px; } .manifesto { --cis: 930px; } .testimonials { --cis: 1050px; }
   .partners { --cis: 555px; } .team { --cis: 1260px; } .contact { --cis: 1520px; } .site-footer { --cis: 520px; }
 }
 @media (min-width: 900px) {
-  .work { --cis: 1480px; } .services { --cis: 1050px; } .manifesto { --cis: 740px; } .testimonials { --cis: 840px; }
+  .work { --cis: 1480px; } .services { --cis: 1900px; } .manifesto { --cis: 740px; } .testimonials { --cis: 840px; }
   .partners { --cis: 445px; } .team { --cis: 1770px; } .contact { --cis: 1120px; } .site-footer { --cis: 700px; }
 }
+@media (min-width: 1100px) { .services { --cis: 1400px; } }
 .inr { font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; letter-spacing: 0; margin-right: .08em; }
 
 /* === 4. Selected work ============================================= */
@@ -585,7 +586,10 @@ html.modal-open { overflow: hidden; }
 
 /* === 5. Services: a showcase. Titles on the left, one photo card on the right ================== */
 .services {
-  position: relative; isolation: isolate; background: #fff; color: var(--text);
+  position: relative; isolation: isolate; color: var(--text);
+  background-color: #fff;
+  background-image: radial-gradient(circle at 1px 1px, #E3E3E3 1px, transparent 1.6px); background-size: 26px 26px; /* faint dot grid */
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3262F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E");
   /* White section: flip the palette locally. Everything below reads these variables, so text, labels and lines follow. */
   --text-h: #0A0A0A; --text: #3B3B3B; --muted: #6B6B6B; --border: #E3E3E3;
   --chip-line: rgba(10, 10, 10, .22); --chip-bg: transparent; --chip-hover-bg: #0A0A0A; --chip-hover-fg: #fff;
@@ -609,7 +613,7 @@ html.modal-open { overflow: hidden; }
 
 .service__panel { display: grid; grid-template-rows: 1fr; }
 .service__panel-inner { min-height: 0; overflow: hidden; padding-left: 3.25rem; } /* indent lines up with the title */
-.service__media { margin: 0 0 1.1rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--surface); }
+.service__media { position: relative; margin: 0 0 1.1rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--surface); }
 .service__media img { width: 100%; height: 100%; object-fit: cover; }
 .service__lead { max-width: 46ch; margin-bottom: 1rem; color: var(--text); }
 
@@ -624,7 +628,7 @@ html.modal-open { overflow: hidden; }
 
 /* "Brief us" pill with a circled arrow that turns diagonal on hover */
 .service__brief {
-  display: inline-flex; align-items: center; gap: 1rem; min-height: 50px; margin: 1.25rem 0 1.6rem; padding: 0 .5rem 0 1.4rem;
+  display: inline-flex; align-items: center; gap: 1rem; min-height: 50px; margin: 0; padding: 0 .5rem 0 1.4rem;
   border: 1.5px solid var(--pill-line); border-radius: 999px;
   font: 600 .8125rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--pill-fg);
   transition: background-color .3s, border-color .3s;
@@ -637,15 +641,56 @@ html.modal-open { overflow: hidden; }
 .service__brief:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .service__brief:hover span[aria-hidden] { transform: rotate(-45deg); background: #fff; color: var(--accent); }
 
+/* ---- Extra UI: stats strip, card badge/counter/arrows, label, perks, bundle bar ---- */
+.svc-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: clamp(2rem, 4vw, 3rem); border-block: 1px solid var(--border); }
+.svc-stats li { display: flex; flex-direction: column; gap: .4rem; padding: 1.15rem .75rem 1.25rem 0; }
+.svc-stats li + li { padding-left: clamp(.75rem, 2.5vw, 2rem); border-left: 1px solid var(--border); }
+.svc-stats strong { font: 400 clamp(1.9rem, 5vw, 3.25rem)/1 var(--font-display); letter-spacing: .01em; color: var(--text-h); }
+.svc-stats span { display: flex; align-items: flex-start; gap: .5rem; font: 500 clamp(.625rem, 1.6vw, .75rem)/1.35 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.svc-stats span::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .3em; background: var(--accent); }
+
+.service__badge {
+  position: absolute; left: .75rem; top: .75rem; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: #fff; color: #0A0A0A; box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.service__count {
+  position: absolute; left: 3.5rem; top: 1.15rem; z-index: 2; padding: .32rem .65rem; border-radius: 999px;
+  background: rgba(10, 10, 10, .62); font: 500 .6875rem/1 var(--font-mono); letter-spacing: .14em; color: #fff;
+}
+.service__nav { display: none; }
+.service__step {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%;
+  background: rgba(10, 10, 10, .62); color: #fff; cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s, transform .3s var(--ease);
+}
+.service__step:hover { background: #fff; border-color: #fff; color: #0A0A0A; }
+.service__step:active { transform: scale(.92); }
+
+.service__label { margin: .1rem 0 .65rem; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.service__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin: 1.25rem 0 1.6rem; }
+.service__perks { display: grid; gap: .25rem; }
+.service__perks li { display: flex; align-items: center; gap: .45rem; font-size: .8125rem; line-height: 1.3; color: var(--text); }
+.service__perks li::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--check) center / contain no-repeat; }
+
+.svc-bundle {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem); padding: 1.35rem 1.6rem; border-radius: 14px; background: #0A0A0A; color: #C8C8C8;
+}
+.svc-bundle p { max-width: 62ch; }
+.svc-bundle strong { color: #fff; font-weight: 600; }
+.svc-bundle .btn span { display: inline-block; transition: transform .4s var(--ease); }
+.svc-bundle .btn:hover span { transform: translateX(5px); }
+
 /* Mobile/tablet: accordion (only collapses when JS is available; without JS every panel stays open) */
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .js .service__panel { grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
   .js .service.is-open .service__panel { grid-template-rows: 1fr; }
   .js .service:not(.is-open) .service__panel-inner { visibility: hidden; transition: visibility 0s .5s; }
 }
 
-/* Desktop (needs JS): the four titles are a selector; the active service's card sits on the right. */
-@media (min-width: 900px) {
+/* Large screens (needs JS): the four titles are a selector; the active service's card sits on the right.
+   Below 1100px the card would be too narrow for its content, so it uses the accordion above instead. */
+@media (min-width: 1100px) {
   .js .services__list {
     --gap: clamp(2.5rem, 5vw, 5rem);
     --card: calc((100% - var(--gap)) * 5 / 12);
@@ -654,7 +699,8 @@ html.modal-open { overflow: hidden; }
   .js .service { width: calc(100% - var(--card) - var(--gap)); border-top: 1px solid var(--border); }
   .js .service:last-child { border-bottom: 1px solid var(--border); }
 
-  .js .service__toggle { min-height: clamp(8.5rem, 11vw, 9.75rem); padding: 0 0 0 1.75rem; gap: 1.5rem; cursor: pointer; }
+  .js .service__toggle { min-height: clamp(9.5rem, 11.5vw, 10.25rem); padding: 0 0 0 1.75rem; gap: 1.5rem; cursor: pointer; transition: background-color .4s; }
+  .js .service.is-open .service__toggle { background: linear-gradient(90deg, rgba(10, 10, 10, .05), rgba(10, 10, 10, 0) 85%); }
   .js .service__toggle::before { /* active marker */
     content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 0; margin-top: 0; border-radius: 2px;
     background: var(--accent); transform: translateY(-50%); transition: height .5s var(--ease);
@@ -679,13 +725,16 @@ html.modal-open { overflow: hidden; }
   }
   .js .service.is-open .service__panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .js .service__panel-inner { display: flex; flex-direction: column; height: 100%; padding: 0; overflow: hidden; }
-  .js .service__media { flex: 0 0 38%; margin: 0; border-radius: 0; aspect-ratio: auto; position: relative; }
+  .js .service__media { flex: 0 0 34%; margin: 0; border-radius: 0; aspect-ratio: auto; }
+  .js .service__badge { left: 1rem; top: 1rem; width: 46px; height: 46px; }
+  .js .service__count { left: 4.2rem; top: 1.5rem; }
+  .js .service__nav { position: absolute; right: 1rem; top: 1rem; z-index: 2; display: flex; gap: .5rem; }
   .js .service__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(20, 20, 20, .9) 100%); }
   .js .service__media img { transform: scale(1.12); transition: transform 1.4s var(--ease); }
   .js .service.is-open .service__media img { transform: scale(1); }
   .js .service__body { flex: 1; display: flex; flex-direction: column; padding: 1.25rem 1.75rem 1.6rem; }
   .js .service__lead { margin-bottom: .9rem; line-height: 1.55; }
-  .js .service__brief { margin: auto 0 0; align-self: flex-start; }
+  .js .service__foot { margin: auto 0 0; }
 }
 
 /* === 6. Manifesto (full-bleed band, no boxes) ===================== */

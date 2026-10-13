@@ -281,7 +281,7 @@
      or the expanded item (mobile). Without JS every panel is simply visible. */
   const services = $$('.service');
   if (services.length) {
-    const desktop = window.matchMedia('(min-width: 900px)');
+    const desktop = window.matchMedia('(min-width: 1100px)');
     let hoverTimer = 0;
 
     const setOpen = (item, open) => {
@@ -305,6 +305,18 @@
       });
       toggle.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
       toggle.addEventListener('focus', () => { if (desktop.matches) activate(item); });
+    });
+
+    // Previous / next arrows on the photo card (desktop). Focus moves with the card so the arrows can be pressed repeatedly.
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.service__step');
+      if (!btn) return;
+      const dir = Number(btn.dataset.step);
+      const current = services.findIndex((s) => s.classList.contains('is-open'));
+      const target = services[(current + dir + services.length) % services.length];
+      activate(target);
+      const same = $(`.service__step[data-step="${dir}"]`, target);
+      if (same) same.focus({ preventScroll: true });
     });
 
     activate(services[0]); // first service open to start with, on every screen size
