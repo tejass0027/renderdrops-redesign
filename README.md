@@ -81,6 +81,7 @@ node tools/sync-critical-css.mjs
 
 - **No popup on load.** The old site's popup is replaced by a quiet footer link.
 - **Without JavaScript:** all content is visible and styled, services lists are open, the form posts natively to Formspree. If `script.js` fails to run within 4 s, reveal animations switch themselves off so nothing stays hidden.
+- **Hero animation:** the label line draws in and its terms appear one by one, the headline words rise with a slight tilt, a soft glow pulses behind IMPOSSIBLE, the stats count up (the real numbers are in the HTML, so search engines and no-JS visitors see them), "View Work" gets an occasional attention ring, the background does one slow pull-back on load and shifts slightly with the mouse, and the hero text lifts and fades as you scroll (browsers with scroll-linked animations). Everything is transform/opacity only, so it stays on the GPU. To tone it down, see the `/* === 2. Hero` block in `styles.css` and the two "Hero:" blocks in `script.js`.
 - **`prefers-reduced-motion`:** every animation and transition is off, the marquee becomes a static wrapped list, the hero video is paused, the custom cursor never turns on.
 - **Services:** on desktop the four titles act as a selector (hover, click or Tab to show that service's photo card; one is always open). On phones and tablets it's an accordion. Without JavaScript all four panels are simply shown, stacked.
 - **Custom cursor** appears only for a mouse (`hover: hover` + `pointer: fine`), never on touch.
@@ -92,10 +93,10 @@ Measured with Lighthouse 12 against a locally served build with gzip/brotli (as 
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | 99–100 (median 100) | 100 | 100 | 100 |
-| Mobile (simulated slow 4G, 4× CPU) | median **96**, range 87–97 | 100 | 100 | 100 |
+| Desktop | 98–100 | 100 | 100 | 100 |
+| Mobile (simulated slow 4G, 4× CPU) | typically **85–96** (see note) | 100 | 100 | 100 |
 
-**Read the mobile number with care.** It was measured on a slow development laptop (Lighthouse benchmark index ≈ 730; typical laptops score 1,000–3,000), and Lighthouse's simulated throttling multiplies that on top, so single runs vary by several points on identical code (an earlier build swung from 62 to 93). The figures above are medians of five runs. Core metrics in the simulation: FCP ≈ 1.4 s, LCP ≈ 2.0 s, CLS ≈ 0. **Re-test the deployed site on PageSpeed Insights** (Google's servers, consistent hardware) and use the median of a few runs.
+**Read the mobile number with care.** It was measured on a slow development laptop (Lighthouse benchmark index ≈ 730; typical laptops score 1,000–3,000), and Lighthouse's simulated throttling multiplies that on top. Identical code scored anywhere from 62 to 96 depending on how busy the machine was, so single runs mean little: the range above comes from medians of five runs at different times. A side-by-side run of the version before the hero animations against the one with them showed no measurable cost from the animations (median 82 before vs 89 after, in the same slow period). **Re-test the deployed site on PageSpeed Insights** (Google's servers, consistent hardware) and use the median of a few runs.
 
 What was done for speed: critical CSS inlined; Google Fonts requested after first paint with metric-matched fallback fonts (no layout shift); `content-visibility: auto` on every below-the-fold section (with placeholder heights measured at 375 / 768 / 1280 px in `styles.css`, plus a small script that re-aligns the page after an in-page link jump); `₹` set in a system font so the 83 KB Inter latin-extended file is never downloaded; no CSS `filter` on the hero video and no blur on the work-card tags (blur is kept only for the scrolled navbar and the modal backdrop); lazy-loaded WebP images with `srcset`, explicit dimensions and `fetchpriority` on the hero poster.
 
