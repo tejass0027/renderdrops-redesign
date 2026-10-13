@@ -132,70 +132,33 @@
     });
   }
 
-  /* --- Hero: live background. Floating light particles on a canvas ------
-     Paused whenever the hero is off screen or the tab is hidden; not created at all for reduced motion. */
+  /* --- Hero: live background. Floating light particles ------------------
+     Just ~30 tiny dots; CSS animates them on the GPU (no per-frame JavaScript). Paused while the hero is off
+     screen (the .is-away class also pauses the spotlights); not created at all for reduced motion. */
   const sparks = $('.hero__sparks');
   const heroSection = $('.hero');
   if (sparks && heroSection && !reduceMotion.matches) {
-    const ctx = sparks.getContext('2d');
     const COLORS = ['255,255,255', '255,238,214', '255,255,255', '227,38,47'];
-    let w = 0, h = 0, parts = [], raf = 0, last = 0, onScreen = true;
-
-    const make = (anywhere) => ({
-      x: Math.random() * w, y: anywhere ? Math.random() * h : h + 8,
-      r: 0.6 + Math.random() * 1.9, vy: 9 + Math.random() * 26,
-      amp: 6 + Math.random() * 16, ph: Math.random() * 6.283, sp: 0.3 + Math.random() * 0.7,
-      tw: Math.random() * 6.283, a: 0.28 + Math.random() * 0.55, c: COLORS[(Math.random() * COLORS.length) | 0],
-    });
-    const resize = () => {
-      const box = heroSection.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = box.width; h = box.height;
-      sparks.width = Math.round(w * dpr); sparks.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      parts = Array.from({ length: Math.round(Math.min(70, Math.max(24, (w * h) / 22000))) }, () => make(true));
-    };
-    const frame = (now) => {
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      ctx.clearRect(0, 0, w, h);
-      for (const p of parts) {
-        p.y -= p.vy * dt; p.ph += p.sp * dt; p.tw += dt * 1.6;
-        if (p.y < -10) Object.assign(p, make(false));
-        const x = p.x + Math.sin(p.ph) * p.amp;
-        // fade in near the bottom, out near the top, and twinkle
-        const edge = Math.min(1, p.y / (h * 0.22), (h - p.y) / (h * 0.1));
-        const a = p.a * (0.55 + 0.45 * Math.sin(p.tw)) * Math.max(0, edge);
-        ctx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
-        if (p.r > 1.5) { // soft halo on the bigger ones
-          ctx.fillStyle = `rgba(${p.c},${(a * 0.16).toFixed(3)})`;
-          ctx.beginPath(); ctx.arc(x, p.y, p.r * 3.4, 0, 6.283); ctx.fill();
-        }
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const build = () => {
+      const count = window.innerWidth < 700 ? 20 : 34;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('i');
+        const t = rand(12, 26);
+        dot.style.cssText =
+          `--x:${rand(0, 100).toFixed(1)}%;--s:${rand(0.8, 2.8).toFixed(1)}px;--c:${COLORS[(Math.random() * COLORS.length) | 0]};` +
+          `--a:${rand(0.35, 0.9).toFixed(2)};--t:${t.toFixed(1)}s;--d:-${rand(0, t).toFixed(1)}s;--dx:${rand(-50, 50).toFixed(0)}px`;
+        frag.appendChild(dot);
       }
-    };
-    const start = () => { if (!raf && onScreen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-
-    const boot = () => {
-      resize();
-      if ('ResizeObserver' in window) {
-        let t = 0;
-        new ResizeObserver(() => { clearTimeout(t); t = setTimeout(resize, 150); }).observe(heroSection);
-      }
+      sparks.appendChild(frag);
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => {
-          onScreen = e.isIntersecting;
-          heroSection.classList.toggle('is-away', !onScreen); // also pauses the CSS spotlights
-          onScreen ? start() : stop();
-        }).observe(heroSection);
+        new IntersectionObserver(([e]) => heroSection.classList.toggle('is-away', !e.isIntersecting)).observe(heroSection);
       }
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-      start();
     };
-    // Start after the page has loaded so it never competes with first paint.
-    if (document.readyState === 'complete') setTimeout(boot, 500);
-    else window.addEventListener('load', () => setTimeout(boot, 500), { once: true });
+    // Build after the page has loaded so it never competes with first paint.
+    if (document.readyState === 'complete') setTimeout(build, 500);
+    else window.addEventListener('load', () => setTimeout(build, 500), { once: true });
   }
 
   /* --- Hero: gentle mouse parallax on the background (mouse only) ------- */
