@@ -166,7 +166,7 @@ body { background-image: var(--grain); }
   transition: background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s;
 }
 .site-header.is-scrolled {
-  background: rgba(10, 10, 10, .72);
+  background: rgba(10, 10, 10, .9); /* stays near-black over the white Services section */
   border-color: var(--border);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
@@ -584,7 +584,13 @@ html.modal-open { overflow: hidden; }
 }
 
 /* === 5. Services: a showcase. Titles on the left, one photo card on the right ================== */
-.services { position: relative; isolation: isolate; }
+.services {
+  position: relative; isolation: isolate; background: #fff; color: var(--text);
+  /* White section: flip the palette locally. Everything below reads these variables, so text, labels and lines follow. */
+  --text-h: #0A0A0A; --text: #3B3B3B; --muted: #6B6B6B; --border: #E3E3E3;
+  --chip-line: rgba(10, 10, 10, .22); --chip-bg: transparent; --chip-hover-bg: #0A0A0A; --chip-hover-fg: #fff;
+  --pill-line: rgba(10, 10, 10, .4); --pill-fg: #0A0A0A; --pill-dot-bg: #0A0A0A; --pill-dot-fg: #fff;
+}
 .services__list { border-top: 1px solid var(--border); }
 .service { border-bottom: 1px solid var(--border); }
 .service__toggle {
@@ -610,26 +616,26 @@ html.modal-open { overflow: hidden; }
 /* The five deliverables as compact chips */
 .service__items { display: flex; flex-wrap: wrap; gap: .5rem; }
 .service__items li {
-  padding: .4rem .85rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(10, 10, 10, .45);
+  padding: .4rem .85rem; border: 1px solid var(--chip-line); border-radius: 999px; background: var(--chip-bg);
   font-size: 1rem; line-height: 1.2; color: var(--text);
   transition: border-color .3s, background-color .3s, color .3s;
 }
-.service__items li:hover { background: #fff; border-color: #fff; color: var(--bg); }
+.service__items li:hover { background: var(--chip-hover-bg); border-color: var(--chip-hover-bg); color: var(--chip-hover-fg); }
 
 /* "Brief us" pill with a circled arrow that turns diagonal on hover */
 .service__brief {
   display: inline-flex; align-items: center; gap: 1rem; min-height: 50px; margin: 1.25rem 0 1.6rem; padding: 0 .5rem 0 1.4rem;
-  border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 999px;
-  font: 600 .8125rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #fff;
+  border: 1.5px solid var(--pill-line); border-radius: 999px;
+  font: 600 .8125rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--pill-fg);
   transition: background-color .3s, border-color .3s;
 }
 .service__brief span[aria-hidden] {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: #fff; color: var(--bg); font-size: 1rem; letter-spacing: 0; text-transform: none;
+  background: var(--pill-dot-bg); color: var(--pill-dot-fg); font-size: 1rem; letter-spacing: 0; text-transform: none;
   transition: transform .45s var(--ease), color .3s;
 }
-.service__brief:hover { background: var(--accent); border-color: var(--accent); }
-.service__brief:hover span[aria-hidden] { transform: rotate(-45deg); color: var(--accent); }
+.service__brief:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.service__brief:hover span[aria-hidden] { transform: rotate(-45deg); background: #fff; color: var(--accent); }
 
 /* Mobile/tablet: accordion (only collapses when JS is available; without JS every panel stays open) */
 @media (max-width: 899px) {
@@ -656,7 +662,7 @@ html.modal-open { overflow: hidden; }
   .js .service__num { width: auto; font-size: .8125rem; }
   .js .service__title { flex: none; font-size: clamp(2.75rem, 5.2vw, 4.5rem); color: var(--muted); transition: color .4s, transform .6s var(--ease); }
   .js .service__icon { display: none; }
-  .js .service__toggle:hover .service__title { color: #D6D6D6; }
+  .js .service__toggle:hover .service__title { color: var(--text); }
   .js .service.is-open .service__title { color: var(--text-h); transform: translateX(6px); }
   .js .service.is-open .service__num { color: var(--accent); }
   .js .service.is-open .service__toggle::before { height: 46%; }
@@ -664,7 +670,10 @@ html.modal-open { overflow: hidden; }
   /* the card: all four are stacked in the same spot; only the active one is visible */
   .js .service__panel {
     display: block; position: absolute; top: 0; right: 0; width: var(--card); height: 100%;
-    overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+    overflow: hidden; border: 1px solid #262626; border-radius: 14px; background: #141414; color: #C8C8C8;
+    --text-h: #fff; --text: #C8C8C8; --muted: #8A8A8A; --border: #262626;
+    --chip-line: rgba(255, 255, 255, .2); --chip-bg: rgba(10, 10, 10, .45); --chip-hover-bg: #fff; --chip-hover-fg: #0A0A0A;
+    --pill-line: rgba(255, 255, 255, .4); --pill-fg: #fff; --pill-dot-bg: #fff; --pill-dot-fg: #0A0A0A;
     opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
     transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s .5s;
   }
