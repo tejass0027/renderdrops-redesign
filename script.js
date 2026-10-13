@@ -132,33 +132,10 @@
     });
   }
 
-  /* --- Hero: live background. Floating light particles ------------------
-     Just ~30 tiny dots; CSS animates them on the GPU (no per-frame JavaScript). Paused while the hero is off
-     screen (the .is-away class also pauses the spotlights); not created at all for reduced motion. */
-  const sparks = $('.hero__sparks');
+  /* --- Hero: pause the live background (CSS spotlights + sparks) while the hero is off screen ---- */
   const heroSection = $('.hero');
-  if (sparks && heroSection && !reduceMotion.matches) {
-    const COLORS = ['255,255,255', '255,238,214', '255,255,255', '227,38,47'];
-    const rand = (min, max) => min + Math.random() * (max - min);
-    const build = () => {
-      const count = window.innerWidth < 700 ? 20 : 34;
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('i');
-        const t = rand(12, 26);
-        dot.style.cssText =
-          `--x:${rand(0, 100).toFixed(1)}%;--s:${rand(0.8, 2.8).toFixed(1)}px;--c:${COLORS[(Math.random() * COLORS.length) | 0]};` +
-          `--a:${rand(0.35, 0.9).toFixed(2)};--t:${t.toFixed(1)}s;--d:-${rand(0, t).toFixed(1)}s;--dx:${rand(-50, 50).toFixed(0)}px`;
-        frag.appendChild(dot);
-      }
-      sparks.appendChild(frag);
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => heroSection.classList.toggle('is-away', !e.isIntersecting)).observe(heroSection);
-      }
-    };
-    // Build after the page has loaded so it never competes with first paint.
-    if (document.readyState === 'complete') setTimeout(build, 500);
-    else window.addEventListener('load', () => setTimeout(build, 500), { once: true });
+  if (heroSection && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    new IntersectionObserver(([e]) => heroSection.classList.toggle('is-away', !e.isIntersecting)).observe(heroSection);
   }
 
   /* --- Hero: gentle mouse parallax on the background (mouse only) ------- */
