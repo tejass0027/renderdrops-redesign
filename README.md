@@ -15,10 +15,10 @@ tools/sync-critical-css.mjs   optional dev script, see "Editing the CSS"
 ## Run locally
 
 ```bash
-python -m http.server 5173
+node tools/dev-server.mjs
 ```
 
-Then open http://localhost:5173. (Any static server works: `npx serve`, VS Code Live Server, …)
+Then open http://localhost:5173. This tiny server (Node 18+, no installs) disables caching, so edits to the CSS/JS show up on a normal refresh. Python's `python -m http.server` also works, but it sends no cache headers, so your browser may keep showing an old `styles.css`: hard-refresh with Ctrl+Shift+R if a change doesn't appear. Any static server works for deploys.
 
 ## Deploy
 
