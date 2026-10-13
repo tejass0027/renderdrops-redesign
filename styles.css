@@ -370,6 +370,10 @@ html:not(.js) .nav__links a { font-size: .75rem; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* The cursor preview sits before <main> in the DOM, so it must be out of flow from the very first paint
+   (its full styling lives further down, in the non-critical part). */
+.service-preview { position: fixed; left: 0; top: 0; display: none; }
+
 /* @end-critical */
 
 /* Live hero background. Built to be cheap: every light is ONE pre-blurred image on its own layer (no masks, no clip-paths,
@@ -403,14 +407,14 @@ html:not(.js) .nav__links a { font-size: .75rem; }
   contain-intrinsic-size: auto var(--cis, 900px); /* placeholder height until first render; close to the real ones so anchor jumps land right */
 }
 /* mobile, tablet, desktop (measured at 375 / 768 / 1280) */
-.work { --cis: 2860px; } .services { --cis: 1330px; } .manifesto { --cis: 980px; } .testimonials { --cis: 1140px; }
+.work { --cis: 2860px; } .services { --cis: 1100px; } .manifesto { --cis: 980px; } .testimonials { --cis: 1140px; }
 .partners { --cis: 545px; } .team { --cis: 1440px; } .contact { --cis: 1740px; } .site-footer { --cis: 720px; }
 @media (min-width: 640px) {
-  .work { --cis: 1880px; } .services { --cis: 1450px; } .manifesto { --cis: 930px; } .testimonials { --cis: 1050px; }
+  .work { --cis: 1880px; } .services { --cis: 1130px; } .manifesto { --cis: 930px; } .testimonials { --cis: 1050px; }
   .partners { --cis: 555px; } .team { --cis: 1260px; } .contact { --cis: 1520px; } .site-footer { --cis: 520px; }
 }
 @media (min-width: 900px) {
-  .work { --cis: 1480px; } .services { --cis: 1050px; } .manifesto { --cis: 740px; } .testimonials { --cis: 840px; }
+  .work { --cis: 1480px; } .services { --cis: 1730px; } .manifesto { --cis: 740px; } .testimonials { --cis: 840px; }
   .partners { --cis: 445px; } .team { --cis: 1770px; } .contact { --cis: 1120px; } .site-footer { --cis: 700px; }
 }
 .inr { font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; letter-spacing: 0; margin-right: .08em; }
@@ -583,12 +587,12 @@ html.modal-open { overflow: hidden; }
   .modal__media img { position: absolute; inset: 0; }
 }
 
-/* === 5. Services: a showcase. Titles on the left, one photo card on the right ================== */
+/* === 5. Services: four numbered rows, an image that follows the cursor ============================== */
 .services { position: relative; isolation: isolate; }
 .services__list { border-top: 1px solid var(--border); }
-.service { border-bottom: 1px solid var(--border); }
+.service { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
 .service__toggle {
-  position: relative; display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1.4rem 0;
+  display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1.4rem 0;
   background: none; border: 0; text-align: left; color: var(--text-h);
 }
 .service__num { flex: none; width: 2.25rem; font: 500 .75rem/1 var(--font-mono); letter-spacing: .14em; color: var(--muted); transition: color .4s; }
@@ -600,25 +604,17 @@ html.modal-open { overflow: hidden; }
 }
 .service__icon::after { transform: rotate(90deg); }
 .service__toggle[aria-expanded="true"] .service__icon::after { transform: rotate(0); }
+.service__lead { max-width: 44ch; padding-left: 3.25rem; margin-bottom: 1rem; color: var(--text); }
 
 .service__panel { display: grid; grid-template-rows: 1fr; }
-.service__panel-inner { min-height: 0; overflow: hidden; padding-left: 3.25rem; } /* indent lines up with the title */
-.service__media { margin: 0 0 1.1rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--surface); }
-.service__media img { width: 100%; height: 100%; object-fit: cover; }
-.service__lead { max-width: 46ch; margin-bottom: 1rem; color: var(--text); }
+.service__panel-inner { min-height: 0; overflow: hidden; }
+.service__items { display: grid; gap: .55rem; padding: 0 0 .5rem 3.25rem; }
+.service__items li { position: relative; padding-left: 1.1rem; color: var(--text); transition: transform .5s var(--ease), color .3s; }
+.service__items li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; background: var(--accent); }
 
-/* The five deliverables as compact chips */
-.service__items { display: flex; flex-wrap: wrap; gap: .5rem; }
-.service__items li {
-  padding: .4rem .85rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(10, 10, 10, .45);
-  font-size: 1rem; line-height: 1.2; color: var(--text);
-  transition: border-color .3s, background-color .3s, color .3s;
-}
-.service__items li:hover { background: #fff; border-color: #fff; color: var(--bg); }
-
-/* "Brief us" pill with a circled arrow that turns diagonal on hover */
+/* "Brief us": outline pill with a circled arrow that turns diagonal on hover */
 .service__brief {
-  display: inline-flex; align-items: center; gap: 1rem; min-height: 50px; margin: 1.25rem 0 1.6rem; padding: 0 .5rem 0 1.4rem;
+  display: inline-flex; align-items: center; gap: 1rem; min-height: 50px; margin: 1rem 0 1.6rem 3.25rem; padding: 0 .5rem 0 1.4rem;
   border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 999px;
   font: 600 .8125rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #fff;
   transition: background-color .3s, border-color .3s;
@@ -631,53 +627,68 @@ html.modal-open { overflow: hidden; }
 .service__brief:hover { background: var(--accent); border-color: var(--accent); }
 .service__brief:hover span[aria-hidden] { transform: rotate(-45deg); color: var(--accent); }
 
-/* Mobile/tablet: accordion (only collapses when JS is available; without JS every panel stays open) */
+/* Mobile/tablet: accordion (only collapses when JS is available; without JS every row stays open) */
 @media (max-width: 899px) {
   .js .service__panel { grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
   .js .service.is-open .service__panel { grid-template-rows: 1fr; }
   .js .service:not(.is-open) .service__panel-inner { visibility: hidden; transition: visibility 0s .5s; }
+  .js .service:not(.is-open) .service__lead { display: none; }
 }
 
-/* Desktop (needs JS): the four titles are a selector; the active service's card sits on the right. */
+/* Desktop: four large rows with everything visible. Left: number, big title and a one-line intro. Right: the list and the button. */
 @media (min-width: 900px) {
-  .js .services__list {
-    --gap: clamp(2.5rem, 5vw, 5rem);
-    --card: calc((100% - var(--gap)) * 5 / 12);
-    position: relative; border-top: 0;
+  .service {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); align-items: center;
+    padding-block: clamp(1.75rem, 3vw, 2.75rem);
   }
-  .js .service { width: calc(100% - var(--card) - var(--gap)); border-top: 1px solid var(--border); }
-  .js .service:last-child { border-bottom: 1px solid var(--border); }
-
-  .js .service__toggle { min-height: clamp(8.5rem, 11vw, 9.75rem); padding: 0 0 0 1.75rem; gap: 1.5rem; cursor: pointer; }
-  .js .service__toggle::before { /* active marker */
-    content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 0; margin-top: 0; border-radius: 2px;
-    background: var(--accent); transform: translateY(-50%); transition: height .5s var(--ease);
+  .service::before { /* soft highlight that sweeps in on hover */
+    content: ""; position: absolute; inset: 0 -1.5rem; z-index: -1; border-radius: 10px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 75%);
+    opacity: 0; transition: opacity .5s;
   }
-  .js .service__num { width: auto; font-size: .8125rem; }
-  .js .service__title { flex: none; font-size: clamp(2.75rem, 5.2vw, 4.5rem); color: var(--muted); transition: color .4s, transform .6s var(--ease); }
-  .js .service__icon { display: none; }
-  .js .service__toggle:hover .service__title { color: #D6D6D6; }
-  .js .service.is-open .service__title { color: var(--text-h); transform: translateX(6px); }
-  .js .service.is-open .service__num { color: var(--accent); }
-  .js .service.is-open .service__toggle::before { height: 46%; }
-
-  /* the card: all four are stacked in the same spot; only the active one is visible */
-  .js .service__panel {
-    display: block; position: absolute; top: 0; right: 0; width: var(--card); height: 100%;
-    overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
-    opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
-    transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s .5s;
-  }
-  .js .service.is-open .service__panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .js .service__panel-inner { display: flex; flex-direction: column; height: 100%; padding: 0; overflow: hidden; }
-  .js .service__media { flex: 0 0 38%; margin: 0; border-radius: 0; aspect-ratio: auto; position: relative; }
-  .js .service__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(20, 20, 20, .9) 100%); }
-  .js .service__media img { transform: scale(1.12); transition: transform 1.4s var(--ease); }
-  .js .service.is-open .service__media img { transform: scale(1); }
-  .js .service__body { flex: 1; display: flex; flex-direction: column; padding: 1.25rem 1.75rem 1.6rem; }
-  .js .service__lead { margin-bottom: .9rem; line-height: 1.55; }
-  .js .service__brief { margin: auto 0 0; align-self: flex-start; }
+  .service__main { display: grid; gap: .8rem; }
+  .service__toggle { padding: 0; cursor: default; }
+  .service__num { width: 4.25rem; font-size: .8125rem; }
+  .service__title { font-size: clamp(2.75rem, 5.2vw, 4.5rem); }
+  .service__icon { display: none; }
+  .service__lead { display: block; padding-left: 5.25rem; margin: 0; } /* = number column (4.25rem) + the 1rem gap, so it lines up with the title */
+  .service__items { padding: 0; gap: .5rem; }
+  .service__brief { margin: 1.4rem 0 0; }
 }
+@media (min-width: 900px) and (hover: hover) {
+  .service { transition: opacity .4s; }
+  .services__list:hover .service:not(:hover):not(:focus-within) { opacity: .4; }
+  .service:hover::before, .service:focus-within::before { opacity: 1; }
+  .service:hover .service__num, .service:focus-within .service__num { color: var(--accent); }
+  .service__title { transition: transform .6s var(--ease); }
+  .service:hover .service__title { transform: translateX(14px); }
+  .service:hover .service__items li { transform: translateX(6px); color: var(--text-h); }
+  .service:hover .service__items li:nth-child(2) { transition-delay: .04s; }
+  .service:hover .service__items li:nth-child(3) { transition-delay: .08s; }
+  .service:hover .service__items li:nth-child(4) { transition-delay: .12s; }
+  .service:hover .service__items li:nth-child(5) { transition-delay: .16s; }
+  .service::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease);
+  }
+  .service:hover::after { transform: scaleX(1); }
+}
+
+/* The image that follows the cursor (positioned by script.js). Darkened with an overlay, not a CSS filter. */
+.service-preview {
+  position: fixed; left: 0; top: 0; z-index: 0; display: none;
+  width: 300px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px;
+  pointer-events: none; opacity: 0; transition: opacity .35s;
+  transform: translate3d(-999px, -999px, 0);
+}
+.service-preview::after { content: ""; position: absolute; inset: 0; background: rgba(10, 10, 10, .5); }
+.service-preview.is-on { opacity: 1; }
+.service-preview img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.1); transition: opacity .4s, transform .9s var(--ease);
+}
+.service-preview img.is-active { opacity: 1; transform: none; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .service-preview { display: block; } }
 
 /* === 6. Manifesto (full-bleed band, no boxes) ===================== */
 .manifesto { position: relative; overflow: hidden; background: var(--surface); }

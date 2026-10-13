@@ -276,41 +276,83 @@
     modal.addEventListener('close', () => { root.classList.remove('modal-open'); mVideo.innerHTML = slotDefault; });
   }
 
-  /* --- Services: a selector on desktop, an accordion on small screens ---
-     Same markup both ways. One service is open at a time; the open one is the card on the right (desktop)
-     or the expanded item (mobile). Without JS every panel is simply visible. */
+  /* --- Services: accordion on small screens, static rows on desktop --- */
   const services = $$('.service');
   if (services.length) {
     const desktop = window.matchMedia('(min-width: 900px)');
-    let hoverTimer = 0;
+    let openedFirst = false;
 
     const setOpen = (item, open) => {
       item.classList.toggle('is-open', open);
       $('.service__toggle', item).setAttribute('aria-expanded', String(open));
     };
-    const activate = (item) => services.forEach((other) => setOpen(other, other === item));
-
+    const sync = () => {
+      services.forEach((item) => {
+        const btn = $('.service__toggle', item);
+        if (desktop.matches) {
+          // Rows are always open on desktop, so the heading button is inert.
+          item.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.tabIndex = -1;
+        } else {
+          btn.removeAttribute('aria-disabled');
+          btn.tabIndex = 0;
+          btn.setAttribute('aria-expanded', String(item.classList.contains('is-open')));
+        }
+      });
+      if (!desktop.matches && !openedFirst) { setOpen(services[0], true); openedFirst = true; }
+    };
     services.forEach((item) => {
-      const toggle = $('.service__toggle', item);
-      toggle.addEventListener('click', () => {
-        if (desktop.matches) { activate(item); return; }                 // desktop: always one open
-        const willOpen = !item.classList.contains('is-open');           // mobile: tap again to close
+      $('.service__toggle', item).addEventListener('click', () => {
+        if (desktop.matches) return;
+        const willOpen = !item.classList.contains('is-open');
         services.forEach((other) => setOpen(other, other === item && willOpen));
       });
-      // Desktop: hovering or tabbing to a title previews it (short delay so sweeping the mouse across doesn't flicker).
-      toggle.addEventListener('pointerenter', (e) => {
-        if (!desktop.matches || e.pointerType !== 'mouse') return;
-        clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(() => activate(item), 90);
-      });
-      toggle.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-      toggle.addEventListener('focus', () => { if (desktop.matches) activate(item); });
     });
+    desktop.addEventListener('change', sync);
+    sync();
 
-    activate(services[0]); // first service open to start with, on every screen size
-    desktop.addEventListener('change', () => {
-      if (desktop.matches && !services.some((s) => s.classList.contains('is-open'))) activate(services[0]);
-    });
+    /* Hover preview that follows the cursor (desktop + mouse only) */
+    const preview = $('[data-service-preview]');
+    const canPreview = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+    if (preview && canPreview && !reduceMotion.matches) {
+      const imgs = $$('img', preview);
+      const W = 300, H = 375, OFFSET = 36, MARGIN = 12;
+      let tx = 0, ty = 0, x = 0, y = 0, frame = 0, active = -1;
+
+      const place = () => {
+        let nx = tx + OFFSET;
+        if (nx + W > window.innerWidth - MARGIN) nx = tx - W - OFFSET;
+        const ny = Math.min(Math.max(ty - H / 2, MARGIN), window.innerHeight - H - MARGIN);
+        return [nx, ny];
+      };
+      const tick = () => {
+        const [nx, ny] = place();
+        x += (nx - x) * 0.16;
+        y += (ny - y) * 0.16;
+        preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        frame = requestAnimationFrame(tick);
+      };
+      services.forEach((item, i) => {
+        item.addEventListener('pointerenter', (e) => {
+          tx = e.clientX; ty = e.clientY;
+          const img = imgs[i];
+          if (img && !img.getAttribute('src')) img.src = item.dataset.preview; // lazy: load on first hover
+          imgs.forEach((im, n) => im.classList.toggle('is-active', n === i));
+          if (active === -1) { [x, y] = place(); preview.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+          active = i;
+          preview.classList.add('is-on');
+          if (!frame) frame = requestAnimationFrame(tick);
+        });
+        item.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+        item.addEventListener('pointerleave', () => {
+          active = -1;
+          preview.classList.remove('is-on');
+          cancelAnimationFrame(frame); frame = 0;
+        });
+      });
+    }
   }
 
   /* --- Contact form: inline validation, loading + success states ----- */
