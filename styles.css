@@ -817,19 +817,15 @@ html.modal-open { overflow: hidden; }
 .partners__row li { display: grid; place-items: center; min-height: 128px; padding: 1rem; background: var(--bg); }
 .plogo {
   display: inline-block; text-align: center; color: var(--c, #fff);
-  filter: grayscale(1); opacity: .8;
-  transition: filter .5s, opacity .5s, transform .6s var(--ease);
+  transition: transform .6s var(--ease);
 }
-.partners__row li:hover .plogo { filter: none; opacity: 1; transform: scale(1.05); }
+.partners__row li:hover .plogo { transform: scale(1.05); }
 /* Logo image when the file exists, the styled text wordmark when it doesn't (img onerror adds .logo-missing). */
-.partners__row img { height: 40px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .5s, opacity .5s; }
-.partners__row li:hover img { filter: none; opacity: 1; }
+.partners__row img { height: 40px; width: auto; max-width: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+.partners__row li:hover img { transform: scale(1.05); }
 .partners__row li.logo-missing img { display: none; }
 .js .partners__row li:not(.logo-missing) .plogo { display: none; }
 html:not(.js) .partners__row img { display: none; } /* without JS the onerror fallback can't run, so show the text wordmarks */
-/* Touch devices have no hover: colour shows while pressed. */
-.partners__row li:active .plogo { filter: none; opacity: 1; }
-.partners__row li:active img { filter: none; opacity: 1; }
 .plogo--garage { --c: #F2A33A; font: 400 clamp(1.5rem, 2.6vw, 1.9rem)/1.05 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
 .plogo--salon { --c: #E9DCC9; font: 300 italic clamp(1.5rem, 2.8vw, 2rem)/1 var(--font-body); letter-spacing: .01em; }
 .plogo--salon small { display: block; margin-top: .45rem; font: 500 .6rem/1 var(--font-mono); font-style: normal; letter-spacing: .45em; text-transform: uppercase; }
