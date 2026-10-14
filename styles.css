@@ -137,26 +137,14 @@ body { background-image: var(--grain); }
 }
 .js:not(.no-reveal) .reveal.is-visible { opacity: 1; transform: none; }
 
-/* === Custom cursor (fine pointers only; JS adds .has-cursor) ======== */
-.cursor { display: none; }
+/* === Cursor: a red arrow (mouse only). It is the real OS cursor, not a DOM element chasing the mouse, so it can never lag. */
 @media (hover: hover) and (pointer: fine) {
-  .cursor {
-    display: block; position: fixed; left: 0; top: 0; z-index: 9999;
-    width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  :root {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3v16.5l4.4-4.1 2.9 6.6 2.9-1.2-2.9-6.5h6.2z' fill='%23E3262F' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto; /* tip sits at (4,3) in the 24px image */
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath d='M4 3v16.5l4.4-4.1 2.9 6.6 2.9-1.2-2.9-6.5h6.2z' fill='%23E3262F' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4, pointer; /* bigger arrow over anything clickable */
   }
-  .cursor.is-on { opacity: 1; }
-  .cursor::before { /* red arrow; its tip (4,3 in the 24px box) sits exactly on the mouse position */
-    content: ""; position: absolute; left: -4px; top: -3px; width: 24px; height: 24px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3v16.5l4.4-4.1 2.9 6.6 2.9-1.2-2.9-6.5h6.2z' fill='%23E3262F' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 24px 24px no-repeat;
-    transform-origin: 4px 3px;
-    transition: transform .3s var(--ease);
-  }
-  .cursor.is-link::before { transform: scale(1.35); }
-  .cursor.is-text { opacity: 0; }
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-  html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
-  html.has-cursor select, html.has-cursor dialog, html.has-cursor dialog * { cursor: auto !important; }
-  html.has-cursor dialog button, html.has-cursor dialog a { cursor: pointer !important; }
+  html { cursor: var(--cur); }
+  a, button, summary, label, select, [role="button"], [data-cursor] { cursor: var(--cur-link) !important; }
 }
 
 /* === 1. Navbar ===================================================== */
