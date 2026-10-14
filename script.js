@@ -83,23 +83,38 @@
     setTimeout(() => { if (!done) align(); }, 1100);
   });
 
-  /* --- Active nav link follows the section in view ------------------- */
-  const navLinks = $$('.nav__links a');
-  const sections = navLinks
-    .map((a) => $(a.getAttribute('href')))
-    .filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((a) => {
-          if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach((s) => spy.observe(s));
-  }
+  /* --- Active nav link: exactly one at a time ------------------------------
+     The active section is the last one whose top has passed a line 40% down the viewport. Hero (nothing past the line yet)
+     = no active link; bottom of the page = the last section (Contact). The same state is applied to the mobile menu. */
+  const navAnchors = $$('.nav__links a');
+  const spyLinks = [...navAnchors, ...menuLinks];
+  const spySections = navAnchors.map((a) => $(a.getAttribute('href'))).filter(Boolean); // same order as on the page
+  let activeId = null, spyQueued = false;
+  const setActive = (id) => {
+    if (id === activeId) return;
+    activeId = id;
+    spyLinks.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); }); // clear all first
+    if (!id) return;
+    spyLinks.forEach((a) => {
+      if (a.getAttribute('href') !== '#' + id) return;
+      a.classList.add('is-active');
+      a.setAttribute('aria-current', 'true');
+    });
+  };
+  const runSpy = () => {
+    spyQueued = false;
+    if (!spySections.length) return;
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) return setActive(spySections[spySections.length - 1].id);
+    const line = window.innerHeight * 0.4;
+    let current = null;
+    spySections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s.id; });
+    setActive(current);
+  };
+  const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(runSpy); } };
+  window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('resize', queueSpy);
+  window.addEventListener('load', queueSpy);
+  runSpy();
 
   /* --- Hero video: respect reduced motion & data saver --------------- */
   const heroVideo = $('.hero__video');
@@ -112,24 +127,48 @@
     }
   }
 
-  /* --- Hero: stats count up --------------------------------------------
-     The real values live in the HTML (SEO, no-JS, reduced motion). We reset them to 0 right away, before the CSS
-     fade-in reveals them (~1.15 s in), then count up to the real number. */
-  if (!reduceMotion.matches) {
-    const easeOut = (t) => 1 - Math.pow(1 - t, 4);
-    $$('.hero__stats strong[data-count]').forEach((el, i) => {
-      const end = Number(el.dataset.count), suffix = el.dataset.suffix || '';
-      el.textContent = '0' + suffix;
+  /* --- Stats: count up once, when they scroll into view ----------------------
+     The real values (10K+, 4, 48H, 04, 20, 48H) are already in the HTML, so search engines, link previews, no-JS visitors
+     and reduced-motion users all see them. Only when a stat is on screen do we reset it to 0 and count to data-count
+     (data-suffix after it, data-pad zero-pads). Screen readers keep hearing the real number during the count. */
+  const counters = $$('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const countUp = (el, delay) => {
+      const end = Number(el.dataset.count), suffix = el.dataset.suffix || '', pad = Number(el.dataset.pad) || 0;
+      const real = el.textContent;
+      const fmt = (n) => String(n).padStart(pad, '0') + suffix;
+      const shown = document.createElement('i'); // <i>, not <span>: the stat styles target spans
+      shown.setAttribute('aria-hidden', 'true');
+      shown.style.fontStyle = 'normal';
+      shown.textContent = fmt(0);
+      const spoken = document.createElement('i');
+      spoken.className = 'sr-only';
+      spoken.textContent = real;
+      el.textContent = '';
+      el.append(shown, spoken);
       setTimeout(() => {
-        const t0 = performance.now(), duration = 1600;
+        const t0 = performance.now(), duration = 1500;
         const step = (now) => {
           const p = Math.min(1, (now - t0) / duration);
-          el.textContent = Math.round(end * easeOut(p)) + suffix;
+          shown.textContent = fmt(Math.round(end * easeOut(p)));
           if (p < 1) requestAnimationFrame(step);
+          else el.textContent = real; // back to plain text
         };
         requestAnimationFrame(step);
-      }, 1150 + i * 130);
-    });
+      }, delay);
+    };
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        seen.unobserve(entry.target);
+        // hero stats fade in via CSS (~1.15 s + 130 ms each): start counting as they appear
+        const heroIndex = $$('.hero__stats strong[data-count]').indexOf(entry.target);
+        const intro = heroIndex >= 0 && performance.now() < 2500; // still in the hero's opening sequence
+        countUp(entry.target, intro ? 1150 + heroIndex * 130 : 0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => seen.observe(el));
   }
 
   /* --- Hero: pause the live background (CSS spotlights + sparks) while the hero is off screen ---- */
