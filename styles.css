@@ -587,13 +587,11 @@ html.modal-open { overflow: hidden; }
 /* === 5. Services: a showcase. Titles on the left, one photo card on the right ================== */
 .services {
   position: relative; isolation: isolate; color: var(--text);
-  background-color: #fff;
-  background-image: radial-gradient(circle at 1px 1px, #E3E3E3 1px, transparent 1.6px); background-size: 26px 26px; /* faint dot grid */
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 1.6px); background-size: 26px 26px; /* faint dot grid */
   --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3262F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E");
-  /* White section: flip the palette locally. Everything below reads these variables, so text, labels and lines follow. */
-  --text-h: #0A0A0A; --text: #3B3B3B; --muted: #6B6B6B; --border: #E3E3E3;
-  --chip-line: rgba(10, 10, 10, .22); --chip-bg: transparent; --chip-hover-bg: #0A0A0A; --chip-hover-fg: #fff;
-  --pill-line: rgba(10, 10, 10, .4); --pill-fg: #0A0A0A; --pill-dot-bg: #0A0A0A; --pill-dot-fg: #fff;
+  /* Dark section, same palette as the rest of the page. These feed the chips, pills and card below. */
+  --chip-line: rgba(255, 255, 255, .2); --chip-bg: rgba(10, 10, 10, .45); --chip-hover-bg: #fff; --chip-hover-fg: #0A0A0A;
+  --pill-line: rgba(255, 255, 255, .4); --pill-fg: #fff; --pill-dot-bg: #fff; --pill-dot-fg: #0A0A0A;
 }
 .services__list { border-top: 1px solid var(--border); }
 .service { border-bottom: 1px solid var(--border); }
@@ -674,7 +672,7 @@ html.modal-open { overflow: hidden; }
 
 .svc-bundle {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2rem;
-  margin-top: clamp(2rem, 4vw, 3rem); padding: 1.35rem 1.6rem; border-radius: 14px; background: #0A0A0A; color: #C8C8C8;
+  margin-top: clamp(2rem, 4vw, 3rem); padding: 1.35rem 1.6rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: #C8C8C8;
 }
 .svc-bundle p { max-width: 62ch; }
 .svc-bundle strong { color: #fff; font-weight: 600; }
