@@ -822,7 +822,7 @@ html.modal-open { overflow: hidden; }
 }
 .partners__row li:hover .plogo { filter: none; opacity: 1; transform: scale(1.05); }
 /* Logo image when the file exists, the styled text wordmark when it doesn't (img onerror adds .logo-missing). */
-.partners__row img { height: 40px; width: auto; max-width: 80%; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .5s, opacity .5s; }
+.partners__row img { height: 40px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .5s, opacity .5s; }
 .partners__row li:hover img { filter: none; opacity: 1; }
 .partners__row li.logo-missing img { display: none; }
 .js .partners__row li:not(.logo-missing) .plogo { display: none; }
