@@ -153,16 +153,15 @@ body { background-image: var(--grain); }
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
   border-bottom: 1px solid transparent;
-  transition: background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s;
+  transition: background-color .35s, border-color .35s;
 }
 .site-header.is-scrolled {
-  background: rgba(10, 10, 10, .9); /* stays near-black over the white Services section */
+  /* near-opaque already, so no backdrop-filter: that was costing a blur recompute on every scroll frame for a look it barely changed */
+  background: rgba(10, 10, 10, .94);
   border-color: var(--border);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
 }
-html:not(.js) .site-header { background: rgba(10, 10, 10, .92); }
-html.menu-open .site-header { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.js) .site-header { background: rgba(10, 10, 10, .94); }
+html.menu-open .site-header { background: transparent; border-color: transparent; }
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--nav-h); }
 
