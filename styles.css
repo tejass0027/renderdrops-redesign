@@ -165,8 +165,8 @@ html.menu-open .site-header { background: transparent; border-color: transparent
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--nav-h); }
 
-.logo { display: inline-flex; align-items: center; min-height: 56px; text-decoration: none; }
-.logo img { width: auto; height: 56px; filter: drop-shadow(0 2px 12px rgba(227, 38, 46, .35)); transition: transform .4s var(--ease); } /* the real RenderDrops logo, original colours */
+.logo { display: inline-flex; align-items: center; min-height: 60px; text-decoration: none; }
+.logo img { width: auto; height: 60px; transition: transform .4s var(--ease); } /* the RenderDrops clapperboard logo, original colours */
 .logo:hover img { transform: scale(1.05); }
 
 .nav__links { display: none; }
@@ -963,7 +963,7 @@ html:not(.js) .partners__row img { display: none; } /* without JS the onerror fa
 @media (min-width: 768px) { .footer__top { grid-template-columns: 1.3fr 1fr 1fr; } }
 .footer__head { margin-bottom: 1.1rem; font: 500 .75rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .footer__col ul { display: grid; gap: .55rem; }
-.footer__brand img { width: auto; height: 120px; margin-bottom: 1.1rem; filter: drop-shadow(0 4px 20px rgba(227, 38, 46, .3)); }
+.footer__brand img { width: min(300px, 100%); height: auto; margin-bottom: 1.1rem; }
 .footer__col a { color: var(--text-h); text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat; transition: background-size .45s var(--ease); padding-bottom: 2px; }
 .footer__col a:hover { background-size: 100% 2px; }
 .footer__brand a { display: inline-block; padding: 0; background: none; }
